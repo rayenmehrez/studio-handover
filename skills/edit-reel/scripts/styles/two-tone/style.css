@@ -1,0 +1,31 @@
+/* Two Tone: the caption is the design. First line white, second line in the accent. */
+#art::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.34),transparent 34%,transparent 52%,rgba(0,0,0,.42))}
+.cap{left:0;right:0;bottom:500px;text-align:center}
+.cap p{display:inline-block;white-space:nowrap;font-weight:700;font-size:122px;line-height:1.12;letter-spacing:-.015em;color:var(--paper);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;text-shadow:0 8px 26px rgba(0,0,0,.5);transform:scale(calc(.94 + var(--in)*.06))}
+#art{font-variant-numeric:lining-nums}
+.cap .ln{display:block}
+.cap .ln+.ln{color:var(--accent)}
+.cap .w>span{opacity:var(--on)}
+.cap .key>span{color:var(--accent)}
+[dir=rtl] .cap{bottom:430px}
+[dir=rtl] .cap p{font-size:126px;line-height:1.35;letter-spacing:0;-webkit-text-stroke-width:5px;text-shadow:0 4px 10px rgba(0,0,0,.75),0 10px 34px rgba(0,0,0,.6)}
+.title,.card.point{left:60px;right:60px;top:220px;text-align:center;opacity:calc(1 - var(--out))}
+.title .line p,.point p,.tags p,.stat p{display:inline-block;color:var(--paper);font-weight:700;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+.title .line p{white-space:nowrap;font-size:136px;line-height:1.15;letter-spacing:-.02em;transform:translateY(calc((1 - var(--in))*40px));opacity:var(--in)}
+.title .line+.line p{color:var(--accent)}
+[dir=rtl] .title .line p{letter-spacing:0;font-size:120px;line-height:1.4}
+.point .row{display:flex;align-items:center;justify-content:center;gap:36px}
+.point em{flex:none;font-style:normal;font-family:Arial,sans-serif;font-weight:900;font-size:290px;line-height:.9;color:var(--accent);-webkit-text-stroke:18px var(--ink);paint-order:stroke fill;transform:scale(var(--in))}
+.point p{font-size:92px;line-height:1.15;text-align:start;opacity:var(--in)}
+.title .key>span,.point .key>span{color:var(--accent)}
+.stat strong{font-size:290px;-webkit-text-stroke:18px var(--ink);paint-order:stroke fill}
+.tags li{border-radius:18px}
+.card.cta{left:60px;right:60px;top:240px;text-align:center}
+.cta p{display:inline-block;background:var(--accent);color:var(--onaccent);font-weight:700;font-size:128px;line-height:1.2;padding:20px 60px 34px;border-radius:14px;transform:rotate(-2deg);clip-path:inset(0 calc((1 - var(--in))*100%) 0 0)}
+[dir=rtl] .cta p{clip-path:inset(0 0 0 calc((1 - var(--in))*100%))}
+.cta small{display:block;margin-top:24px;color:var(--paper);font-weight:700;font-size:48px;text-shadow:0 2px 12px #000}
+.card.photo{left:170px;right:170px;top:150px;opacity:calc(1 - var(--out));transform:scale(calc(.85 + var(--in)*.15)) rotate(calc((1 - var(--in))*-5deg))}
+.photo figure{border:12px solid var(--paper);border-radius:36px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.photo img{display:block;width:100%;height:440px;object-fit:cover}
+.photo figcaption{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-weight:700;font-size:66px;color:var(--accent);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+#logo{position:absolute;top:130px;right:60px;height:70px}

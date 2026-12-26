@@ -1,0 +1,42 @@
+/* Rose Script: a thin condensed word, then a handwritten one that writes itself on. */
+.cap{left:0;right:0;bottom:560px;text-align:center}
+.cap p{display:inline-block;white-space:nowrap;background:var(--accent);color:var(--onaccent);font-family:var(--head);font-size:62px;line-height:1.15;padding:14px 40px 18px;border-radius:60px;opacity:calc(var(--in)*(1 - var(--out)));transform:scale(calc(.94 + var(--in)*.06))}
+.cap .w>span{opacity:calc(.35 + var(--on)*.65)}
+.cap .key>span{font-weight:700}
+.title,.card.point,.card.cta,.card.tags,.card.stat{left:60px;right:60px;top:230px;text-align:center;opacity:calc(1 - var(--out));filter:drop-shadow(0 3px 14px rgba(40,10,25,.45))}
+.title .line p,.point p,.cta p,.tags p{display:inline-block;white-space:nowrap;color:var(--paper);font-size:132px;line-height:1;letter-spacing:-.02em;text-shadow:none;opacity:var(--in)}
+.title .line+.line{margin-top:-34px;transform:translateX(70px)}
+.title .line+.line p,.point .key>span,.tags .key>span,.stat p,.cta .key>span{font-family:var(--body);font-weight:400;color:var(--accent);letter-spacing:0}
+.title .line+.line p{font-size:176px;line-height:1.15;padding:0 40px;opacity:1;clip-path:inset(-20% calc((1 - var(--in))*100%) -20% 0)}
+[dir=rtl] .title .line+.line{transform:translateX(-50px)}
+[dir=rtl] .title .line+.line p{clip-path:inset(-20% 0 -20% calc((1 - var(--in))*100%))}
+.title .key>span{color:inherit}
+.point .row{display:flex;align-items:center;justify-content:center;gap:34px}
+.point em{font-style:normal;font-size:60px;width:96px;height:96px;line-height:96px;border-radius:50%;background:var(--accent);color:var(--onaccent);transform:scale(var(--in))}
+.point p{font-size:112px;line-height:1.1}
+.point .key>span,.tags .key>span{font-size:1.32em;line-height:.8}
+.cta p{position:relative;font-family:var(--body);font-size:190px;line-height:1.2;padding:0 60px;color:var(--paper)}
+.cta p::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:44%;height:44%;background:var(--accent);opacity:.9;border-radius:46% 54% 38% 62%/70% 40% 60% 30%;transform:rotate(-2deg) scaleX(var(--in));transform-origin:0 50%}
+.cta .key>span{color:inherit}
+.cta small{display:block;margin-top:6px;color:var(--paper);font-size:52px}
+[dir=rtl] .title .line p{font-size:100px;line-height:1.4;letter-spacing:0}
+[dir=rtl] .title .line+.line p{font-size:136px;line-height:1.5}
+[dir=rtl] .point p,[dir=rtl] .tags p{font-size:88px;line-height:1.5;letter-spacing:0}
+[dir=rtl] .cta p{font-size:140px;line-height:1.7;color:var(--onaccent)}
+[dir=rtl] .cta p::before{top:12%;height:84%;border-radius:40% 60% 46% 54%/60% 50% 50% 40%}
+/* List pills: a loose row above the head, so a talking face is never covered. */
+.tags ul{gap:14px 18px;margin-top:16px}
+.alert li{font-family:var(--head);font-size:60px}
+[dir=rtl] .alert li{font-size:48px}
+.tags li{font-family:var(--head);font-weight:400;font-size:64px;padding:8px 40px 12px;rotate:-1.2deg}
+.tags li:nth-child(even){rotate:1.2deg;translate:0 10px}
+[dir=rtl] .tags li{font-size:52px}
+.stat strong{color:var(--paper);font-weight:400;font-size:280px;letter-spacing:-.03em}
+.stat p{font-size:120px;margin-top:-30px;color:var(--paper)}
+.card.photo{left:200px;right:200px;top:150px;opacity:calc(var(--in)*(1 - var(--out)));transform:translateY(calc((1 - var(--in))*80px)) rotate(-3deg)}
+.photo figure{background:var(--paper);padding:20px;border-radius:44px;box-shadow:0 24px 60px rgba(60,20,40,.35)}
+.photo img{display:block;width:100%;height:400px;object-fit:cover;border-radius:30px}
+.photo figcaption{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;background:var(--accent);color:var(--onaccent);font-size:54px;line-height:1.2;padding:12px 36px 16px;border-radius:50px}
+#logo{position:absolute;top:150px;left:60px;height:70px}
+/* A warm shade behind the title, only while text is there, so the pink writing reads on a light wall. */
+#art::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(74,42,54,.62),rgba(74,42,54,.4) 25%,transparent 33%);opacity:var(--busy)}

@@ -1,0 +1,25 @@
+/* Soft Luxury: serif, ivory, slow. Words surface out of a blur; a soft shade keeps them readable. */
+#art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1150px;z-index:-1;background:linear-gradient(to top,rgba(43,33,28,.72),rgba(43,33,28,.42) 55%,transparent)}
+#art::before{content:"";position:absolute;left:0;right:0;top:0;height:760px;z-index:-1;background:linear-gradient(to bottom,rgba(43,33,28,.55),transparent)}
+#art{z-index:1;isolation:isolate}
+.cap{left:0;right:0;bottom:610px;text-align:center;color:var(--paper)}
+.cap p{display:inline-block;white-space:nowrap;font-weight:500;font-size:74px;line-height:1.2;letter-spacing:-.01em;opacity:calc(1 - var(--out))}
+.cap .w>span{display:inline-block;opacity:calc(.3 + .7*var(--on))}
+.key>span{font-style:italic;color:var(--accent)}
+[dir=rtl] .key>span{font-style:normal}
+.title{left:90px;right:90px;top:230px;text-align:center;color:var(--paper);opacity:calc(1 - var(--out))}
+.title .line p{display:inline-block;white-space:nowrap;font-weight:500;font-size:112px;line-height:1.08;letter-spacing:-.025em}
+.card.point,.card.cta{left:110px;right:110px;top:230px;text-align:center;color:var(--paper);opacity:calc(var(--in)*(1 - var(--out)));filter:blur(calc((1 - var(--in))*10px));transform:translateY(calc((1 - var(--in))*24px))}
+.point .row{display:block}
+.point em{display:block;font-size:64px;line-height:1;color:var(--accent);padding-bottom:22px}
+.point em::after{content:"";display:block;width:calc(var(--in)*120px);height:2px;margin:24px auto 0;background:var(--accent)}
+.point p,.cta p{font-weight:500;font-size:88px;line-height:1.1;letter-spacing:-.02em}
+.cta p{font-size:112px}
+.cta small{display:block;margin-top:20px;font-size:42px;color:var(--accent)}
+.card.photo{left:190px;right:190px;top:200px;opacity:calc(var(--in)*(1 - var(--out)))}
+.photo figure{border-radius:350px 350px 0 0;overflow:hidden}
+.photo img{display:block;width:100%;height:880px;object-fit:cover;transform:scale(calc(1.1 - .1*var(--life)))}
+.photo figcaption{position:absolute;left:0;right:0;bottom:24px;text-shadow:0 2px 18px rgba(43,33,28,.8);text-align:center;font-size:52px;color:var(--paper)}
+#logo{position:absolute;top:172px;left:50%;height:64px;margin-left:-32px}
+[dir=rtl] .title .line p{font-size:104px;line-height:1.5}
+[dir=rtl] .cta p,[dir=rtl] .point p{line-height:1.4}

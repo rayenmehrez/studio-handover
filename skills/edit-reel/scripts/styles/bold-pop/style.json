@@ -1,0 +1,58 @@
+{
+  "name": "Bold Pop",
+  "for": "Hooks and offers. One to three huge words at a time, hard zooms.",
+  "tips": [
+    "Start talking straight away, with energy.",
+    "Keep sentences under eight words.",
+    "Stand up: it makes the zooms feel stronger."
+  ],
+  "colors": {
+    "ink": "#0B0B12",
+    "paper": "#FFFFFF",
+    "accent": "#FF3D7F",
+    "onaccent": "#FFFFFF"
+  },
+  "fonts": {
+    "latin": [
+      {
+        "family": "Anton",
+        "files": [
+          {
+            "weight": 400,
+            "path": "@fontsource/anton/files/anton-latin-400-normal.woff2",
+            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+          }
+        ]
+      }
+    ],
+    "arabic": [
+      {
+        "family": "Lalezar",
+        "files": [
+          {
+            "weight": 400,
+            "path": "@fontsource/lalezar/files/lalezar-arabic-400-normal.woff2"
+          }
+        ]
+      }
+    ]
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 15,
+    "width": 900
+  },
+  "title": {
+    "width": 920
+  },
+  "shots": [
+    1.0,
+    1.2,
+    1.08
+  ],
+  "drift": 0.03,
+  "enter": 0.2,
+  "leave": 0.08,
+  "word": 0.1,
+  "grade": "eq=contrast=1.07:saturation=1.22"
+}

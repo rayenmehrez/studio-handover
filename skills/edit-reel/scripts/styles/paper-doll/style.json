@@ -1,0 +1,73 @@
+{
+  "name": "Paper Doll",
+  "for": "Personal stories, mums and day-in-the-life. You become a sticker on patterned paper that changes with every sentence.",
+  "tips": [
+    "Stand or sit against a plain wall.",
+    "Use big faces and hand gestures: they read well small.",
+    "Keep sentences short, because the background changes on each one."
+  ],
+  "colors": {
+    "ink": "#17294A",
+    "paper": "#FFFDF6",
+    "accent": "#EC92AA",
+    "onaccent": "#17294A"
+  },
+  "fonts": {
+    "latin": [
+      {
+        "family": "Gloock",
+        "files": [
+          {
+            "weight": 400,
+            "path": "@fontsource/gloock/files/gloock-latin-400-normal.woff2",
+            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+          }
+        ]
+      }
+    ],
+    "arabic": [
+      {
+        "family": "Marhey",
+        "files": [
+          {
+            "weight": 400,
+            "path": "@fontsource/marhey/files/marhey-arabic-400-normal.woff2"
+          },
+          {
+            "weight": 400,
+            "path": "@fontsource/marhey/files/marhey-latin-400-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
+          },
+          {
+            "weight": 700,
+            "path": "@fontsource/marhey/files/marhey-arabic-700-normal.woff2"
+          },
+          {
+            "weight": 700,
+            "path": "@fontsource/marhey/files/marhey-latin-700-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
+          }
+        ]
+      }
+    ]
+  },
+  "captions": {
+    "maxWords": 4,
+    "maxChars": 20,
+    "width": 730
+  },
+  "title": {
+    "width": 860
+  },
+  "shots": [
+    1.0,
+    1.08,
+    1.03
+  ],
+  "scenes": 4,
+  "drift": 0.02,
+  "enter": 0.4,
+  "leave": 0.12,
+  "word": 0.1,
+  "grade": "eq=contrast=1.03:saturation=1.08"
+}

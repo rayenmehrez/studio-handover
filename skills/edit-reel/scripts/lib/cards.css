@@ -1,0 +1,13 @@
+/* Cards every style has. A style may restyle them. */
+.card.tags,.card.stat,.card.alert{left:70px;right:70px;top:230px;text-align:center;opacity:calc(1 - var(--out))}
+.card ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.tags p,.stat p{font-size:78px;line-height:1.1;color:var(--paper);text-shadow:0 2px 18px rgba(0,0,0,.45);margin-bottom:26px}
+.tags p .key>span,.stat p .key>span{color:var(--accent)}
+.card li{opacity:var(--on);transform:translateY(calc((1 - var(--on))*40px)) scale(calc(.8 + var(--on)*.2))}
+.tags li{background:var(--accent);color:var(--onaccent);font-family:var(--body);font-weight:700;font-size:50px;line-height:1.2;padding:14px 34px 16px;border-radius:60px}
+.stat strong{display:block;font-size:230px;line-height:1;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;text-shadow:0 4px 26px rgba(0,0,0,.4)}
+.stat p{margin:10px 0 0}
+.stat .bar{display:none}
+.alert ul{flex-direction:column;align-items:stretch;gap:20px;padding:0 40px}
+.alert li{background:rgba(255,255,255,.9);color:#17161A;font-family:var(--body);font-size:46px;line-height:1.25;text-align:start;padding:28px 36px;border-radius:38px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.alert li::before{content:"";display:inline-block;width:46px;height:46px;border-radius:14px;background:var(--accent);margin-inline-end:24px;vertical-align:-.18em}

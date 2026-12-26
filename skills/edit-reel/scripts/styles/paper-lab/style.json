@@ -1,0 +1,76 @@
+{
+  "name": "Paper Lab",
+  "for": "Explainers and step by step. A paper desk where your points, numbers and progress line build up above your video.",
+  "tips": [
+    "Sit centred with your head and shoulders in frame.",
+    "Give one number or one step per sentence.",
+    "Good for wide videos too: your face goes in a card."
+  ],
+  "colors": {
+    "ink": "#1D1C19",
+    "paper": "#F6EFDF",
+    "accent": "#E4683F",
+    "onaccent": "#FFFFFF"
+  },
+  "fonts": {
+    "latin": [
+      {
+        "family": "Cairo",
+        "files": [
+          {
+            "weight": 400,
+            "path": "@fontsource/cairo/files/cairo-latin-400-normal.woff2",
+            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+          },
+          {
+            "weight": 700,
+            "path": "@fontsource/cairo/files/cairo-latin-700-normal.woff2",
+            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+          }
+        ]
+      }
+    ],
+    "arabic": [
+      {
+        "family": "Cairo",
+        "files": [
+          {
+            "weight": 400,
+            "path": "@fontsource/cairo/files/cairo-arabic-400-normal.woff2"
+          },
+          {
+            "weight": 400,
+            "path": "@fontsource/cairo/files/cairo-latin-400-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
+          },
+          {
+            "weight": 700,
+            "path": "@fontsource/cairo/files/cairo-arabic-700-normal.woff2"
+          },
+          {
+            "weight": 700,
+            "path": "@fontsource/cairo/files/cairo-latin-700-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
+          }
+        ]
+      }
+    ]
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 18,
+    "width": 940
+  },
+  "title": {
+    "width": 900
+  },
+  "shots": [
+    1.0,
+    1.06
+  ],
+  "drift": 0.02,
+  "enter": 0.45,
+  "leave": 0.15,
+  "word": 0.12,
+  "grade": "eq=contrast=1.03:saturation=.95"
+}

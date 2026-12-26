@@ -1,0 +1,78 @@
+{
+  "name": "Two Tone",
+  "for": "News, tools and strong opinions. Big two-line captions in white and yellow, and message pop-ups that land on your words.",
+  "tips": [
+    "Hold the phone close: head and shoulders.",
+    "Open with a question.",
+    "Hands on a laptop, a notebook or a coffee make good second shots."
+  ],
+  "colors": {
+    "ink": "#0E0D0B",
+    "paper": "#FFFFFF",
+    "accent": "#FFE833",
+    "onaccent": "#141414"
+  },
+  "fonts": {
+    "latin": [
+      {
+        "family": "Playfair Display",
+        "files": [
+          {
+            "weight": 400,
+            "path": "@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2",
+            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+          },
+          {
+            "weight": 700,
+            "path": "@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2",
+            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+          }
+        ]
+      }
+    ],
+    "arabic": [
+      {
+        "family": "El Messiri",
+        "files": [
+          {
+            "weight": 400,
+            "path": "@fontsource/el-messiri/files/el-messiri-arabic-400-normal.woff2"
+          },
+          {
+            "weight": 400,
+            "path": "@fontsource/el-messiri/files/el-messiri-latin-400-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
+          },
+          {
+            "weight": 700,
+            "path": "@fontsource/el-messiri/files/el-messiri-arabic-700-normal.woff2"
+          },
+          {
+            "weight": 700,
+            "path": "@fontsource/el-messiri/files/el-messiri-latin-700-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
+          }
+        ]
+      }
+    ]
+  },
+  "captions": {
+    "maxWords": 4,
+    "maxChars": 20,
+    "width": 920,
+    "lines": 2
+  },
+  "title": {
+    "width": 920
+  },
+  "shots": [
+    1.0,
+    1.14,
+    1.05
+  ],
+  "drift": 0.03,
+  "enter": 0.3,
+  "leave": 0.1,
+  "word": 0.1,
+  "grade": "eq=contrast=1.08:saturation=1.1"
+}

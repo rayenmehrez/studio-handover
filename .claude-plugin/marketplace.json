@@ -1,0 +1,6 @@
+{
+  "name": "studio-handover",
+  "description": "Video editing styles for Lumina",
+  "owner": { "name": "Rayen Mehrez" },
+  "plugins": [ { "name": "studio-handover", "source": "./", "description": "Edit a talking video into a finished Reel in a Lumina style" } ]
+}

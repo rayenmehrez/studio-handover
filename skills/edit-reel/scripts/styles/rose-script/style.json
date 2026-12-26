@@ -1,0 +1,113 @@
+{
+  "name": "Rose Script",
+  "for": "Lifestyle, beauty and creator tips. A clean word, then a handwritten one, with pink tags that pop in as you list things.",
+  "tips": [
+    "Film near a warm lamp, on a bed, sofa or tidy desk.",
+    "Leave empty wall above your head: the titles go there.",
+    "When you list things, say them one by one with a tiny pause."
+  ],
+  "colors": {
+    "ink": "#471F28",
+    "paper": "#FFFAF6",
+    "accent": "#F5C6CF",
+    "onaccent": "#471F28"
+  },
+  "fonts": {
+    "latin": [
+      {
+        "family": "Sofia Sans Extra Condensed",
+        "files": [
+          {
+            "weight": 400,
+            "path": "@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-400-normal.woff2",
+            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+          },
+          {
+            "weight": 700,
+            "path": "@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-700-normal.woff2",
+            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+          }
+        ]
+      },
+      {
+        "family": "Pinyon Script",
+        "files": [
+          {
+            "weight": 400,
+            "path": "@fontsource/pinyon-script/files/pinyon-script-latin-400-normal.woff2",
+            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+          }
+        ]
+      }
+    ],
+    "arabic": [
+      {
+        "family": "Cairo",
+        "files": [
+          {
+            "weight": 400,
+            "path": "@fontsource/cairo/files/cairo-arabic-400-normal.woff2"
+          },
+          {
+            "weight": 400,
+            "path": "@fontsource/cairo/files/cairo-latin-400-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
+          },
+          {
+            "weight": 700,
+            "path": "@fontsource/cairo/files/cairo-arabic-700-normal.woff2"
+          },
+          {
+            "weight": 700,
+            "path": "@fontsource/cairo/files/cairo-latin-700-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
+          }
+        ]
+      },
+      {
+        "family": "Aref Ruqaa",
+        "files": [
+          {
+            "weight": 400,
+            "path": "@fontsource/aref-ruqaa/files/aref-ruqaa-arabic-400-normal.woff2"
+          },
+          {
+            "weight": 400,
+            "path": "@fontsource/aref-ruqaa/files/aref-ruqaa-latin-400-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
+          },
+          {
+            "weight": 700,
+            "path": "@fontsource/aref-ruqaa/files/aref-ruqaa-arabic-700-normal.woff2"
+          },
+          {
+            "weight": 700,
+            "path": "@fontsource/aref-ruqaa/files/aref-ruqaa-latin-700-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
+          }
+        ]
+      }
+    ]
+  },
+  "thmanyah": [
+    "sans",
+    "display"
+  ],
+  "captions": {
+    "maxWords": 4,
+    "maxChars": 24,
+    "width": 860
+  },
+  "title": {
+    "width": 900
+  },
+  "shots": [
+    1.0,
+    1.1
+  ],
+  "drift": 0.05,
+  "enter": 0.6,
+  "leave": 0.25,
+  "word": 0.2,
+  "grade": "eq=contrast=1.02:saturation=1.04:gamma=1.04,colorbalance=rm=.03:bm=-.02"
+}

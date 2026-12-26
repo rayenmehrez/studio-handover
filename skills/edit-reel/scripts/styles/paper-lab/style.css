@@ -1,0 +1,34 @@
+/* Paper Lab: a squared-paper desk. The video sits in a card and moves down when a point needs the space. */
+#bg{background-color:var(--paper);background-image:linear-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 2px,transparent 2px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 2px,transparent 2px);background-size:60px 60px}
+#frame{left:70px;right:70px;width:auto;height:auto;top:calc(300px + var(--busy)*780px);bottom:250px;border-radius:44px;box-shadow:0 26px 60px rgba(60,40,10,.28)}
+.cap{left:70px;right:70px;top:calc(1360px - var(--busy)*430px);text-align:center}
+.cap p{display:block;white-space:nowrap;background:var(--ink);color:var(--paper);font-weight:700;font-size:74px;line-height:1.25;padding:12px 30px 20px;border-radius:30px;box-shadow:0 14px 30px rgba(40,30,10,.3)}
+[dir=rtl] .cap p{line-height:1.6;padding:2px 30px 14px}
+.cap .w{opacity:var(--on)}
+.cap .key>span{color:var(--accent)}
+.rule{position:absolute;left:70px;right:70px;top:190px;height:4px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.rule i{position:absolute;inset-inline-start:0;top:0;height:4px;width:calc(var(--p)*100%);background:var(--accent)}
+.rule b{position:absolute;top:-13px;inset-inline-start:calc(var(--p)*100% - 15px);width:30px;height:30px;border-radius:50%;background:var(--ink)}
+.title,.card{left:70px;right:70px;top:290px;height:600px;display:flex;flex-direction:column;justify-content:center;opacity:calc(1 - var(--out))}
+.title{text-align:center;color:var(--ink)}
+.title .line p{display:inline-block;white-space:nowrap;font-weight:700;font-size:118px;line-height:1.3;opacity:var(--in);transform:translateY(calc((1 - var(--in))*50px))}
+.title .key>span,.point .key>span,.tags p .key>span,.stat p .key>span{color:var(--accent)}
+.point .row,.stat,.tags{perspective:1400px}
+.point .row{display:flex;align-items:center;gap:40px;background:#fff;color:var(--ink);padding:60px;border-radius:34px;box-shadow:0 2px 0 #fff,0 18px 0 color-mix(in srgb,var(--ink) 12%,var(--paper)),0 40px 60px rgba(60,40,10,.22);transform:translateX(calc((1 - var(--in))*-1100px)) rotate(calc(-1.5deg*var(--in)))}
+[dir=rtl] .point .row{transform:translateX(calc((1 - var(--in))*1100px)) rotate(calc(1.5deg*var(--in)))}
+.point em{flex:none;font-style:normal;font-weight:700;font-size:130px;line-height:1.35;min-width:180px;text-align:center;background:var(--accent);color:var(--onaccent);border-radius:26px}
+.point p{font-weight:700;font-size:82px;line-height:1.25}
+.card.stat,.card.tags,.card.alert{top:290px}
+.stat strong{color:var(--ink);font-size:250px;text-shadow:none}
+.stat p,.tags p{color:var(--ink);text-shadow:none;font-weight:700}
+.stat .bar{display:block;height:64px;margin-top:34px;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:16px}
+.stat .bar i{display:block;height:100%;width:calc(var(--in)*100%);background:var(--accent);border-radius:16px;box-shadow:0 12px 0 color-mix(in srgb,var(--accent) 70%,#000)}
+.tags li{border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 10px 0 color-mix(in srgb,var(--ink) 12%,var(--paper))}
+.alert li{background:#fff}
+.cta{text-align:center;align-items:center}
+.cta p{display:inline-block;background:var(--accent);color:var(--onaccent);font-weight:700;font-size:130px;line-height:1.3;padding:30px 80px 44px;border-radius:40px;box-shadow:0 20px 0 color-mix(in srgb,var(--accent) 70%,#000);transform:scale(calc(.8 + var(--in)*.2))}
+.cta small{display:block;margin-top:56px;color:var(--ink);font-weight:700;font-size:48px}
+.photo figure{position:relative;height:600px;background:#fff;padding:20px;border-radius:34px;box-shadow:0 30px 60px rgba(60,40,10,.25);transform:translateY(calc((1 - var(--in))*-900px)) rotate(-1.5deg)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:20px}
+.photo figcaption{position:absolute;inset-inline-start:40px;bottom:40px;background:var(--ink);color:var(--paper);font-weight:700;font-size:50px;padding:10px 30px 16px;border-radius:18px}
+#logo{position:absolute;top:96px;inset-inline-start:70px;height:66px}
