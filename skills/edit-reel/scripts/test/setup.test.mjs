@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { pickCommand, plan } from '../lib/setup.mjs';
+import { pickCommand, plan, tries } from '../lib/setup.mjs';
 import { MODELS } from '../lib/media.mjs';
 
 test('the file window script is valid on this Mac', { skip: process.platform !== 'darwin' }, () => {
@@ -33,3 +33,10 @@ test('nothing missing means nothing to install', () => assert.deepEqual(names({}
 
 test("the kit never uses another app's speech model", () =>
   assert.ok(MODELS.every((m) => m.file.includes('.reel-studio') || m.file === process.env.REEL_WHISPER_MODEL)));
+
+test('a download that fails is tried again, and the last error is told', async () => {
+  let n = 0;
+  await tries(() => { if (++n < 3) throw new Error('cut off'); }, 3, 0);
+  assert.equal(n, 3);
+  await assert.rejects(tries(() => { throw new Error('no network'); }, 2, 0), /no network/);
+});

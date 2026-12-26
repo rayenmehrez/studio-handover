@@ -49,6 +49,17 @@ export function plan(missing, platform, kit) {
   return { jobs, byHand };
 }
 
+/** Home connections drop. Try a download again before giving up; what already arrived is kept by npm. */
+export async function tries(job, n = 4, wait = 5000) {
+  for (let i = 1; ; i++) {
+    try { return await job(); } catch (e) {
+      if (i >= n || e.final) throw e;
+      console.log(`${e.message} Trying again (${i + 1} of ${n}).`);
+      await new Promise((r) => setTimeout(r, wait));
+    }
+  }
+}
+
 /** Installs what is missing. Prints the plan only, unless go is true. */
 export async function setup(missing, go, kit) {
   const { jobs, byHand } = plan(missing, process.platform, kit);
@@ -57,11 +68,13 @@ export async function setup(missing, go, kit) {
   for (const { name, cmd, args, ...opts } of jobs) {
     console.log(`${go ? 'Installing' : 'Will install'} ${name}${cmd ? '' : ` from ${MODEL.url}`}`);
     if (!go) continue;
-    if (cmd) {
+    await tries(async () => {
+      if (!cmd) return model();
       const r = spawnSync(cmd, args, { stdio: 'inherit', env: { ...process.env, HYPERFRAMES_NO_TELEMETRY: '1', DO_NOT_TRACK: '1' }, ...opts });
-      if (r.error?.code === 'ENOENT') throw new Error(cmd === 'brew' ? 'Homebrew is needed first: https://brew.sh' : cmd === 'winget' ? 'winget is needed first. It comes with "App Installer" in the Microsoft Store.' : `${cmd} was not found.`);
+      const missing = cmd === 'brew' ? 'Homebrew is needed first: https://brew.sh' : cmd === 'winget' ? 'winget is needed first. It comes with "App Installer" in the Microsoft Store.' : `${cmd} was not found.`;
+      if (r.error?.code === 'ENOENT') throw Object.assign(new Error(missing), { final: true });
       if (r.status !== 0) throw new Error(`${name} did not install.`);
-    } else await model();
+    });
   }
   if (!go) console.log('\nNothing was installed. Run: reel setup --yes');
 }

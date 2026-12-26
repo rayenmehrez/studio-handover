@@ -102,7 +102,7 @@ function parts() {
     ['Node 22.19 or newer', process.versions.node.localeCompare('22.19.0', 'en', { numeric: true }) >= 0, 'https://nodejs.org'],
     ['FFmpeg', has('ffmpeg', ['-version']) && has('ffprobe', ['-version']), { win32: 'winget install ffmpeg', darwin: 'brew install ffmpeg' }[process.platform] ?? 'sudo apt install ffmpeg'],
     ['whisper.cpp', has('whisper-cli', ['--help']), process.platform === 'darwin' ? 'brew install whisper-cpp' : 'https://github.com/ggml-org/whisper.cpp'],
-    ['Speech model', Boolean(speechModel()), 'put ggml-small.bin in ~/.reel-studio/models (from huggingface.co/ggerganov/whisper.cpp)'],
+    ['Speech model', Boolean(speechModel()), 'reel setup --yes'],
     ['Renderer', existsSync(join(KIT, 'node_modules/hyperframes')), 'reel setup --yes'],
     ['Browser for the renderer', browser(), 'reel setup --yes'],
   ];
