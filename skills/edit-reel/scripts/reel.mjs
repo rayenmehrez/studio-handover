@@ -120,7 +120,7 @@ const { values: o, positionals: [cmd, target] } = parseArgs({ allowPositionals: 
   out: { type: 'string' }, style: { type: 'string' }, look: { type: 'boolean', default: false }, lang: { type: 'string', default: 'auto' }, draft: { type: 'boolean', default: false }, yes: { type: 'boolean', default: false },
 } });
 try {
-  if (cmd === 'start') await start(target ?? pick('video'), { ...o, style: o.style ?? 'clean-talk' });
+  if (cmd === 'start') await start(target ?? pick('video'), { ...o, style: o.style ?? 'two-tone' });
   else if (cmd === 'show' && target) show(resolve(target));
   else if (cmd === 'make' && target) make(resolve(target), o);
   else if (cmd === 'pick') console.log(pick(target ?? 'video'));

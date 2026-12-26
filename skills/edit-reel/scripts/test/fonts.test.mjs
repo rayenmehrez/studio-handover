@@ -26,7 +26,7 @@ const make = (name, language, fontDirs, brand = {}) => {
 };
 
 test('Arabic uses Thmanyah from this computer: Serif Display for titles, Sans for captions', () => {
-  const { html, out, made } = make('clean-talk', 'ar', [all()]);
+  const { html, out, made } = make('two-tone', 'ar', [all()]);
   assert.match(html, /--head:"Thmanyah Serif Display",.*--body:"Thmanyah Sans",/);
   assert.match(html, /font-family:"Thmanyah Serif Display";font-weight:700/);
   assert.ok(existsSync(join(out, 'assets/thmanyahserifdisplay-Bold.otf')));
@@ -47,8 +47,8 @@ test('without Thmanyah, or with only half of it, the free font of the style is u
 });
 
 test('a brand font wins over Thmanyah, and English never uses it', () => {
-  assert.match(make('clean-talk', 'ar', [all()], { fonts: { title: 'Amiri' } }).html, /--head:"Amiri","Thmanyah Serif Display"/);
-  assert.doesNotMatch(make('clean-talk', 'en', [all()]).html, /Thmanyah/);
+  assert.match(make('two-tone', 'ar', [all()], { fonts: { title: 'Marhey' } }).html, /--head:"Marhey","Thmanyah Serif Display"/);
+  assert.doesNotMatch(make('two-tone', 'en', [all()]).html, /Thmanyah/);
 });
 
 test('a Thmanyah download is found in Downloads, zipped or not, and other files are left alone', () => {

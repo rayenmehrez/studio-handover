@@ -6,11 +6,6 @@ Video editing styles for the Lumina Video studio. Claude takes one talking video
 
 | Style | Feels like |
 |---|---|
-| [Clean Talk](skills/edit-reel/styles/clean-talk.md) | a clear, friendly expert |
-| [Soft Luxury](skills/edit-reel/styles/soft-luxury.md) | a quiet, expensive magazine |
-| [Bold Pop](skills/edit-reel/styles/bold-pop.md) | a loud, funny friend |
-| [Magazine](skills/edit-reel/styles/magazine.md) | cut paper on a table |
-| [Cinema](skills/edit-reel/styles/cinema.md) | a short film |
 | [Rose Script](skills/edit-reel/styles/rose-script.md) | a pretty, fast diary that also sells |
 | [Paper Doll](skills/edit-reel/styles/paper-doll.md) | a funny pop-up book with you as a sticker on the page |
 | [Paper Lab](skills/edit-reel/styles/paper-lab.md) | a bright desk where the idea is built out of paper |

@@ -1,6 +1,6 @@
 ---
 name: edit-reel
-description: Edit a talking video into a finished vertical Reel in a chosen Lumina style - clean cuts, captions timed to the voice, titles, numbered points, end card - in English, French or Arabic. Use when the user types /edit-reel, pastes the message copied from the Lumina Video studio, names a Lumina style (Clean Talk, Soft Luxury, Bold Pop, Magazine, Cinema, Rose Script, Paper Doll, Paper Lab, Two Tone), asks to edit, cut, caption or style a Reel, TikTok or Short, or asks to change an edit made earlier.
+description: Edit a talking video into a finished vertical Reel in a chosen Lumina style - clean cuts, captions timed to the voice, titles, numbered points, end card - in English, French or Arabic. Use when the user types /edit-reel, pastes the message copied from the Lumina Video studio, names a Lumina style (Rose Script, Paper Doll, Paper Lab, Two Tone), asks to edit, cut, caption or style a Reel, TikTok or Short, or asks to change an edit made earlier.
 ---
 
 # Edit a Reel in a Lumina style
@@ -36,11 +36,6 @@ Open only the file of the chosen style.
 
 | Style | File | Best for |
 |---|---|---|
-| Clean Talk | `styles/clean-talk.md` | tips, tutorials, business |
-| Soft Luxury | `styles/soft-luxury.md` | beauty, coaching, calm stories |
-| Bold Pop | `styles/bold-pop.md` | energy, humor, strong opinions |
-| Magazine | `styles/magazine.md` | stories, news, lists |
-| Cinema | `styles/cinema.md` | emotional or documentary stories |
 | Rose Script | `styles/rose-script.md` | product demos, lifestyle, before and after |
 | Paper Doll | `styles/paper-doll.md` | personal stories, introductions, humor |
 | Paper Lab | `styles/paper-lab.md` | explainers, steps, numbers |

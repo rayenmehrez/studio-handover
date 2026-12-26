@@ -37,12 +37,12 @@ test('a number card counts to its value', () => {
 });
 
 test('text on a brand colour stays readable when only the accent is given', () => {
-  assert.match(page('clean-talk', {}, { colors: { accent: '#1A1040' } }), /--onaccent:#FFFFFF/);
-  assert.match(page('clean-talk', {}, { colors: { accent: '#FFE9A8' } }), /--onaccent:#141414/);
+  assert.match(page('two-tone', {}, { colors: { accent: '#1A1040' } }), /--onaccent:#FFFFFF/);
+  assert.match(page('two-tone', {}, { colors: { accent: '#FFE9A8' } }), /--onaccent:#141414/);
 });
 
 test('a brand font that comes with the kit is used for titles', () => {
-  assert.match(page('clean-talk', {}, { fonts: { title: 'Playfair Display' } }), /--head:"Playfair Display"/);
+  assert.match(page('two-tone', {}, { fonts: { title: 'Playfair Display' } }), /--head:"Playfair Display"/);
 });
 
 test('every Latin font file covers letters, not only digits', () => {
