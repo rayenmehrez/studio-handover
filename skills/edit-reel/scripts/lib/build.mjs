@@ -7,6 +7,18 @@ import { fontDirs as systemFonts, thmanyah } from './fonts.mjs';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const mark = (s) => esc(s).replace(/\*(.+?)\*/g, '<b class="key"><i></i><span>$1</span></b>');
 
+/** Splits caption words into runs. In a right to left line, Latin words that follow each other are one run, read left to right. */
+const LATIN = /[A-Za-z\u00C0-\u024F]/, ARABIC = /[\u0621-\u064A\u066E-\u06D3]/, STOP = /[.,:;!?\u2026\u060C\u061B\u061F]+$/;
+export function latinRuns(words) {
+  const runs = [];
+  for (const w of words) {
+    const latin = LATIN.test(w.text) && !ARABIC.test(w.text), last = runs.at(-1);
+    const joins = last?.latin && !STOP.test(last.words.at(-1).text) && (latin || /^[\d.,%+]+$/.test(w.text));
+    if (joins) last.words.push(w); else runs.push({ latin, words: [w] });
+  }
+  return runs;
+}
+
 const light = (hex) => {
   const [r, g, b] = hex.replace('#', '').match(/../g).map((x) => parseInt(x, 16));
   return (r * 299 + g * 587 + b * 114) / 255000 > 0.55;
@@ -56,7 +68,7 @@ export function build({ dir, out, edit, words, cuts, duration, style, styleDir, 
     copyFileSync(join(kit, 'node_modules', x.path), join(out, 'assets', basename(x.path)));
     return `@font-face{font-family:"${f.family}";font-weight:${x.weight};font-style:${x.style ?? 'normal'};src:url("assets/${basename(x.path)}")${x.range ? `;unicode-range:${x.range}` : ''}}`;
   }));
-  // Arabic: Thmanyah when this computer has it, with the style's free font behind it.
+  // Arabic: Thmanyah when this computer has it, with the style's free font behind it. Latin words in the line use the same font.
   const th = rtl ? thmanyah(fontDirs) : null, arabic = th ? (style.thmanyah ?? ['display', 'sans']).map((r) => th[r]) : [];
   arabic.forEach((f) => f.files.forEach((x) => {
     copyFileSync(x.path, join(out, 'assets', basename(x.path)));
@@ -67,7 +79,13 @@ export function build({ dir, out, edit, words, cuts, duration, style, styleDir, 
   const box = (cls, c, inner, extra = '') => `<div class="${cls}" data-in="${c.shown ?? c.start}" data-out="${c.end}"${extra}>${inner}</div>`;
 
   const half = (g) => (style.captions.lines === 2 && g.words.length > 1 ? Math.ceil(g.words.length / 2) : g.words.length);
-  const say = (ws) => ws.map((w) => `<span class="w${keys.has(w.id) ? ' key' : ''}" data-say="${w.start}"><i></i><span>${esc(w.text)}</span></span>`).join(' ');
+  const word = (w, text = w.text) => `<span class="w${keys.has(w.id) ? ' key' : ''}" data-say="${w.start}"><i></i><span>${esc(text)}</span></span>`;
+  // Without this, "Claude Code" inside an Arabic line would read "Code Claude". The mark after the last word stays on the Arabic side.
+  const say = (ws) => (rtl ? latinRuns(ws) : [{ words: ws }]).map((r) => {
+    const end = r.latin && r.words.length > 1 ? (r.words.at(-1).text.match(STOP)?.[0] ?? '') : '';
+    const inner = r.words.map((w, i) => word(w, end && i === r.words.length - 1 ? w.text.slice(0, -end.length) : w.text)).join(' ');
+    return r.latin && r.words.length > 1 ? `<bdi dir="ltr">${inner}</bdi>${end ? `<span class="w" data-say="${r.words.at(-1).start}"><span>${esc(end)}</span></span>` : ''}` : inner;
+  }).join(' ');
   const captions = groupCaptions(words.filter((w) => w.text), { ...style.captions, cuts }).map((g) => box('cap', g,
     `<p data-fit="${style.captions.width}">${[g.words.slice(0, half(g)), g.words.slice(half(g))].filter((l) => l.length).map((l) => `<span class="ln">${say(l)}</span>`).join(' ')}</p>`));
 
@@ -96,7 +114,7 @@ export function build({ dir, out, edit, words, cuts, duration, style, styleDir, 
   const colors = { ...style.colors, ...brand.colors };
   // Text on the brand's colour stays readable even when only that one colour is given.
   if (brand.colors?.accent && !brand.colors.onaccent) colors.onaccent = light(brand.colors.accent) ? '#141414' : '#FFFFFF';
-  // The first font is for titles, the second (if any) for captions. Latin names inside Arabic use the style's Latin font.
+  // The first font is for titles, the second (if any) for captions. Latin words inside Arabic use the Arabic font's own Latin letters, so a mixed line looks like one font.
   const own = ['title', 'text'].map((k) => (brand.fonts?.[k] ? brandFont(brand.fonts[k], dir, kit, out) : null));
   own.filter(Boolean).forEach((f) => f.css.forEach((x) => faces.push(`@font-face{font-family:"${f.family}";font-weight:${x.weight};src:url("assets/${x.src}")${x.range ? `;unicode-range:${x.range}` : ''}}`)));
   const family = (n) => (own[n] ? `"${own[n].family}",` : '') + (arabic[n] ? `"${arabic[n].family}",` : '') + [fonts, rtl ? style.fonts.latin : []].filter((l) => l.length).map((l) => `"${(l[n] ?? l[0]).family}"`).join(',');
