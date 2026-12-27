@@ -42,25 +42,25 @@
     ],
     "arabic": [
       {
-        "family": "Cairo",
+        "family": "IBM Plex Sans Arabic",
         "files": [
           {
             "weight": 400,
-            "path": "@fontsource/cairo/files/cairo-arabic-400-normal.woff2"
+            "path": "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2"
           },
           {
             "weight": 400,
-            "path": "@fontsource/cairo/files/cairo-latin-400-normal.woff2",
-            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+            "path": "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
           },
           {
             "weight": 700,
-            "path": "@fontsource/cairo/files/cairo-arabic-700-normal.woff2"
+            "path": "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2"
           },
           {
             "weight": 700,
-            "path": "@fontsource/cairo/files/cairo-latin-700-normal.woff2",
-            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+            "path": "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-700-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
           }
         ]
       },
@@ -74,7 +74,7 @@
           {
             "weight": 400,
             "path": "@fontsource/aref-ruqaa/files/aref-ruqaa-latin-400-normal.woff2",
-            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+            "range": "U+0020-0040,U+00AB,U+00BB"
           },
           {
             "weight": 700,
@@ -83,16 +83,12 @@
           {
             "weight": 700,
             "path": "@fontsource/aref-ruqaa/files/aref-ruqaa-latin-700-normal.woff2",
-            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+            "range": "U+0020-0040,U+00AB,U+00BB"
           }
         ]
       }
     ]
   },
-  "thmanyah": [
-    "sans",
-    "display"
-  ],
   "captions": {
     "maxWords": 4,
     "maxChars": 24,
@@ -109,5 +105,44 @@
   "enter": 0.6,
   "leave": 0.25,
   "word": 0.2,
-  "grade": "eq=contrast=1.02:saturation=1.04:gamma=1.04,colorbalance=rm=.03:bm=-.02"
+  "grade": "eq=contrast=1.02:saturation=1.04:gamma=1.04,colorbalance=rm=.03:bm=-.02",
+  "looks": {
+    "rose": {},
+    "nude": {
+      "accent": "#EBCDB5",
+      "onaccent": "#4A2C1C"
+    },
+    "berry": {
+      "accent": "#E9A3B9",
+      "onaccent": "#4B1028"
+    }
+  },
+  "person": "behind",
+  "moveOn": "big",
+  "wipe": "paint",
+  "popout": false,
+  "stageZoom": 0.35,
+  "layout": {
+    "rest": {
+      "f": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": 1290
+    },
+    "stage": {
+      "f": [
+        60,
+        930,
+        60,
+        -90
+      ],
+      "rad": 64,
+      "crown": 985,
+      "head": 440,
+      "cap": 1520
+    }
+  }
 }

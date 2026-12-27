@@ -36,10 +36,11 @@ export function voice(file, wav) {
   return { samples: out, rate: 16000 };
 }
 
-export const MODELS = [
+const MODELS = [
   process.env.REEL_WHISPER_MODEL && { file: process.env.REEL_WHISPER_MODEL, dtw: process.env.REEL_WHISPER_DTW || 'small' },
   { file: join(homedir(), '.reel-studio/models/ggml-large-v3-turbo-q5_0.bin'), dtw: 'large.v3.turbo' },
   { file: join(homedir(), '.reel-studio/models/ggml-small.bin'), dtw: 'small' },
+  { file: join(homedir(), 'Library/Application Support/openscreen/stt-models/whisper-ggml/ggml-small-q8_0.bin'), dtw: 'small' },
 ].filter(Boolean);
 export const speechModel = () => MODELS.find((m) => existsSync(m.file));
 
@@ -55,6 +56,16 @@ export function transcribe(wav, lang, outBase) {
 
 // FFmpeg 7 renamed the option that reads a filter from a file. Versions 5 and 6 are still common on Linux.
 const ffmpegMajor = () => Number(/^ffmpeg version n?(\d+)\./.exec(run('ffmpeg', ['-version']).stdout)?.[1] ?? 99);
+
+/** Dull or dark footage gets a little light and colour by itself. Good footage is left as it is. */
+export function light(file) {
+  const log = run('ffmpeg', ['-v', 'error', '-i', file, '-an', '-vf', 'fps=1/3,scale=180:-2,format=yuv420p,signalstats,metadata=print:file=-', '-f', 'null', '-']).stdout;
+  const mid = (k) => { const l = [...log.matchAll(new RegExp(`signalstats\\.${k}=([\\d.]+)`, 'g'))].map((m) => Number(m[1])).sort((a, b) => a - b); return l[l.length >> 1]; };
+  const y = mid('YAVG'), sat = mid('SATAVG');
+  if (y === undefined) return '';
+  const gamma = y < 100 ? Math.min(1.4, 1 + (108 - y) / 130) : 1, colour = sat < 14 ? Math.min(1.35, 1 + (16 - sat) / 28) : 1;
+  return gamma === 1 && colour === 1 ? '' : `eq=gamma=${gamma.toFixed(2)}:saturation=${colour.toFixed(2)}:contrast=${colour > 1 ? 1.05 : 1}`;
+}
 
 /** Kept segments joined, framed to 9:16, with the voice levelled for social. */
 export function cut(source, segments, info, focus, grade, video, audio) {

@@ -1,13 +1,16 @@
-# Check before you show it
+# Check like a picky editor
 
-Treat the first full video as a draft. Look at it like a picky editor who has never seen it.
+Open the pictures and look at each one.
 
-1. **Measure:** 1080 x 1920, 30 fps, sound and picture the same length, no black or frozen part, the voice at a steady level.
-2. **Look:** the first frame, every cut, every title and card at its start, middle and end, and the last frame. Then one frame every 2 seconds. Search for text that is cut, crowded, floating, on the eyes or mouth, or hard to read.
-3. **Time:** compare at least 10 words across the video with the moment they are spoken.
-4. **Read** every word on screen, in its language.
-5. **Compare** with the "must have" list of the style. Write down what is missing in concrete words: "caption touches the chin at 0:12", not "looks off".
+- **Face:** whole, eyes and mouth free, not cut by a card or a zoom. If not, set `focus.face`, or move the card to other words.
+- **Words:** nothing cut at the edges, nothing crowded, easy to read at the size of a phone. Read every word, in its language. No line that ends on a small lonely word.
+- **Title:** says something true, and is gone before the first card.
+- **Cards:** on the words they belong to, long enough to read (1.5 seconds at least).
+- **Cut-out:** the edge around hair and shoulders is clean. If the wall and the clothes have the same colour and it looks torn, set `"cutout": false`.
+- **Objects:** the right one for the word, and no more than one idea on the screen.
+- **Ending:** readable for at least 2 seconds, the right name with the @, the right word if people should write one.
+- **Style:** it still looks like the pictures in `styles/preview.jpg`. If it looks plain, a title, key words or a card is probably missing.
 
-Fix the worst things first, render again, and check only what changed plus the parts beside it. Two rounds are enough for an everyday Reel. If you can start a second Claude with a fresh view, let it do step 2 on the frames.
+Say what is wrong in concrete words, like "the caption touches the chin at 0:12", then fix that. Two rounds are enough for an everyday Reel.
 
-Keep the summary honest: say what you checked, what you could not check, and what is still weak. If you could not hear the sound, say so and ask them to listen once before posting.
+In the end, tell them honestly what you checked, what you could not check and what is still weak.

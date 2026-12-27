@@ -41,7 +41,7 @@
           {
             "weight": 400,
             "path": "@fontsource/el-messiri/files/el-messiri-latin-400-normal.woff2",
-            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+            "range": "U+0020-0040,U+00AB,U+00BB"
           },
           {
             "weight": 700,
@@ -50,7 +50,7 @@
           {
             "weight": 700,
             "path": "@fontsource/el-messiri/files/el-messiri-latin-700-normal.woff2",
-            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+            "range": "U+0020-0040,U+00AB,U+00BB"
           }
         ]
       }
@@ -60,7 +60,8 @@
     "maxWords": 4,
     "maxChars": 20,
     "width": 920,
-    "lines": 2
+    "lines": 2,
+    "reveal": "line"
   },
   "title": {
     "width": 920
@@ -74,5 +75,45 @@
   "enter": 0.3,
   "leave": 0.1,
   "word": 0.1,
-  "grade": "eq=contrast=1.08:saturation=1.1"
+  "grade": "eq=contrast=1.08:saturation=1.1",
+  "looks": {
+    "yellow": {},
+    "lime": {
+      "accent": "#C6F24E"
+    },
+    "coral": {
+      "accent": "#FF9B85"
+    },
+    "sky": {
+      "accent": "#8FD8FF"
+    }
+  },
+  "person": "behind",
+  "moveOn": "big",
+  "wipe": "sheet",
+  "smear": 14,
+  "stageZoom": 0.5,
+  "layout": {
+    "rest": {
+      "f": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": 1330
+    },
+    "stage": {
+      "f": [
+        70,
+        880,
+        70,
+        -60
+      ],
+      "rad": 52,
+      "crown": 905,
+      "head": 440,
+      "cap": 1440
+    }
+  }
 }

@@ -1,31 +1,66 @@
 /* Two Tone: the caption is the design. First line white, second line in the accent. */
-#art::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.34),transparent 34%,transparent 52%,rgba(0,0,0,.42))}
-.cap{left:0;right:0;bottom:500px;text-align:center}
-.cap p{display:inline-block;white-space:nowrap;font-weight:700;font-size:122px;line-height:1.12;letter-spacing:-.015em;color:var(--paper);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;text-shadow:0 8px 26px rgba(0,0,0,.5);transform:scale(calc(.94 + var(--in)*.06))}
+:root{--zt:130px;--zh:680px;--rad:30px;--sheet:#fff;--lift:0 26px 60px rgba(0,0,0,.5);--obj:drop-shadow(0 26px 30px rgba(0,0,0,.5));--word:#E23B2E;--wipe:var(--accent)}
+#bg{background:radial-gradient(90% 50% at 50% 0,color-mix(in srgb,var(--accent) 24%,#17150f),#0b0a08 78%)}
+#mat{box-shadow:0 0 0 calc(var(--big)*9px) var(--accent),0 -16px 90px color-mix(in srgb,var(--accent) 26%,transparent);opacity:var(--big)}
+#shade{background:linear-gradient(rgba(0,0,0,.42),transparent 38%,transparent 52%,rgba(0,0,0,.46))}
+.cap{left:0;right:0;top:calc(var(--cap) - (var(--cs) - 1)*220px);text-align:center}
+.cap p{display:inline-block;white-space:nowrap;font-weight:700;font-size:calc(122px*var(--cs));line-height:1.12;letter-spacing:-.015em;color:var(--paper);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;text-shadow:0 8px 26px rgba(0,0,0,.5);transform:scale(calc(.94 + var(--in)*.06))}
 #art{font-variant-numeric:lining-nums}
 .cap .ln{display:block}
-.cap .ln+.ln{color:var(--accent)}
-.cap .w>span{opacity:var(--on)}
-.cap .key>span{color:var(--accent)}
-[dir=rtl] .cap{bottom:430px}
-[dir=rtl] .cap p{font-size:126px;line-height:1.35;letter-spacing:0;-webkit-text-stroke-width:5px;text-shadow:0 4px 10px rgba(0,0,0,.75),0 10px 34px rgba(0,0,0,.6)}
-.title,.card.point{left:60px;right:60px;top:220px;text-align:center;opacity:calc(1 - var(--out))}
+/* A whole line arrives at once, on its first word. Every second caption swaps the two colours. */
+.cap .ln{opacity:var(--on);filter:blur(calc((1 - var(--on))*10px))}
+.cap .ln+.ln,.cap.alt .ln{color:var(--lite)}
+.cap.alt .ln+.ln{color:var(--paper)}
+[dir=rtl] .cap p{font-size:calc(126px*var(--cs));line-height:1.35;letter-spacing:0}
+.title,.card.point,.card.stat{left:60px;right:60px;top:auto;bottom:calc(1920px - max(var(--crown),500px) + 20px);text-align:center;opacity:calc(1 - var(--out))}
 .title .line p,.point p,.tags p,.stat p{display:inline-block;color:var(--paper);font-weight:700;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
 .title .line p{white-space:nowrap;font-size:136px;line-height:1.15;letter-spacing:-.02em;transform:translateY(calc((1 - var(--in))*40px));opacity:var(--in)}
-.title .line+.line p{color:var(--accent)}
+.title .line+.line p{color:var(--lite)}
 [dir=rtl] .title .line p{letter-spacing:0;font-size:120px;line-height:1.4}
 .point .row{display:flex;align-items:center;justify-content:center;gap:36px}
-.point em{flex:none;font-style:normal;font-family:Arial,sans-serif;font-weight:900;font-size:290px;line-height:.9;color:var(--accent);-webkit-text-stroke:18px var(--ink);paint-order:stroke fill;transform:scale(var(--in))}
+.point em{flex:none;font-style:normal;font-family:Arial,sans-serif;font-weight:900;font-size:290px;line-height:.9;color:var(--lite);-webkit-text-stroke:18px var(--ink);paint-order:stroke fill;transform:scale(var(--in))}
 .point p{font-size:92px;line-height:1.15;text-align:start;opacity:var(--in)}
-.title .key>span,.point .key>span{color:var(--accent)}
+.title .key>span,.point .key>span{color:var(--lite)}
 .stat strong{font-size:290px;-webkit-text-stroke:18px var(--ink);paint-order:stroke fill}
 .tags li{border-radius:18px}
-.card.cta{left:60px;right:60px;top:240px;text-align:center}
+.card.cta{left:60px;right:60px;top:210px;text-align:center}
 .cta p{display:inline-block;background:var(--accent);color:var(--onaccent);font-weight:700;font-size:128px;line-height:1.2;padding:20px 60px 34px;border-radius:14px;transform:rotate(-2deg);clip-path:inset(0 calc((1 - var(--in))*100%) 0 0)}
 [dir=rtl] .cta p{clip-path:inset(0 0 0 calc((1 - var(--in))*100%))}
-.cta small{display:block;margin-top:24px;color:var(--paper);font-weight:700;font-size:48px;text-shadow:0 2px 12px #000}
-.card.photo{left:170px;right:170px;top:150px;opacity:calc(1 - var(--out));transform:scale(calc(.85 + var(--in)*.15)) rotate(calc((1 - var(--in))*-5deg))}
+.cta .key>span{color:inherit}
+.cta .cl+.cl{margin-top:6px}
+.cta .cl+.cl p{font-size:84px;padding:12px 40px 22px}
+.cta small{display:block;margin-top:34px;color:var(--paper);font-weight:700;font-size:48px;text-shadow:0 2px 12px #000}
+.photo figure{position:relative;width:760px;transform:scale(calc(.8 + var(--pop)*.2)) rotate(-2deg)}
 .photo figure{border:12px solid var(--paper);border-radius:36px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45)}
-.photo img{display:block;width:100%;height:440px;object-fit:cover}
+.photo img{display:block;width:100%;height:600px;object-fit:cover}
 .photo figcaption{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-weight:700;font-size:66px;color:var(--accent);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
 #logo{position:absolute;top:130px;right:60px;height:70px}
+/* A number stays above the hair. */
+.stat strong{font-size:200px}
+.stat p{font-size:70px;margin-top:-6px}
+
+/* A giant word stands behind the person. */
+#behind .title,#behind .card.stat{bottom:calc(1920px - var(--crown) - 44px)}
+.big.title,.big.point,.big.stat,.big.tags{bottom:auto;top:var(--zt);height:var(--zh);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.v .say,.crossed li{font-weight:700;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+.v .say{font-size:108px;color:var(--lite)}
+.crossed li{font-size:122px}.crossed .keep{color:var(--lite)}
+.obj em{font-weight:700;border-radius:10px}
+.grid header,.side strong,.type{font-weight:700}
+.side strong{font-size:62px}
+.side.yes{background:var(--accent)}
+/* With a stage of its own the word is the picture: as wide as the screen allows. */
+.big.title .line p{font-size:220px;line-height:1.08}
+[dir=rtl] .big.title .line p{font-size:190px;line-height:1.35}
+.big.stat strong{font-size:520px;line-height:1}
+.big.stat p{font-size:120px}
+.big.point em{font-size:500px;-webkit-text-stroke-width:22px}
+.big.point p{font-size:132px;line-height:1.08}
+[dir=rtl] .big.point p{font-size:112px;line-height:1.3}
+.big.cta{top:var(--zt);height:var(--zh);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.big.cta p{font-size:210px;padding:26px 70px 48px}
+.big.cta .cl+.cl p{font-size:120px}
+.alert li{font-size:60px;font-weight:700;padding:38px 42px;transform:translateY(calc((1 - var(--pop))*160px)) scale(calc(.7 + var(--pop)*.3))}
+.alert li::before{width:60px;height:60px;border-radius:18px}
+.side strong{font-size:78px}.side .obj{--size:300px}.side{min-height:560px}
+.card.split{--tile:var(--ink)}

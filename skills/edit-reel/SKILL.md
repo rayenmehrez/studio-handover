@@ -1,111 +1,110 @@
 ---
 name: edit-reel
-description: Edit a talking video into a finished vertical Reel in a chosen Lumina style - clean cuts, captions timed to the voice, titles, numbered points, end card - in English, French or Arabic. Use when the user types /edit-reel, pastes the message copied from the Lumina Video studio, names a Lumina style (Rose Script, Paper Doll, Paper Lab, Two Tone), asks to edit, cut, caption or style a Reel, TikTok or Short, or asks to change an edit made earlier.
+description: Edits a creator's talking video into a finished vertical Reel in a chosen style - pauses and failed takes cut, captions timed to the voice, a title, numbered points, an end card - in English, French or Arabic. Use when the user pastes the message copied from the Second Brain Video studio, names one of its styles (Two Tone, Rose Script, Paper Doll, Paper Lab), or asks to edit, cut, caption or restyle a Reel, TikTok or Short, or to change an edit made earlier.
 ---
 
-# Edit a Reel in a Lumina style
+# Edit a Reel
 
-Goal: the user gives one talking video and gets back one finished vertical video they are proud to post. They are a creator, not a technical person. Do the technical work yourself, explain each step in one simple sentence, in their language, and never show them commands, word ids or file names from inside the edit folder.
+The person gives one talking video and gets back one finished vertical video they are proud to post. They are a creator, not a technical person. They already chose everything on the Video studio page, so you do the rest alone and show the result.
 
-Works with any Claude model. Where a step says "look", open the picture and look at it. If you cannot view pictures, say so in the final summary.
+Speak their language (the last line of the message says which), in short simple sentences. Never show them commands, word ids or inner file names.
 
-`REEL` means `node "<this skill's folder>/scripts/reel.mjs"`.
+The editing kit is in `scripts/`, beside this file. Every command below is `node "<folder of this file>/scripts/reel.mjs" ...`, written here as `reel ...`. It only reads the original video and never changes it.
 
-## 1. Read the request
+## 1. Get ready (first time on a computer)
 
-The Lumina message has these lines. Use what is there and ask only for what is missing and needed.
+Run `reel doctor`. If all lines say ok, say nothing about it and go on.
 
-| Line | Meaning |
-|---|---|
-| `Style:` | the id of a style in the table below |
-| `Brand colors:` | hex colors, or "use the colors of the style" |
-| `Font:` | the brand font, or the font of the style. If they do not have the font file, use the style's and say so |
-| `Logo:` | if yes, ask for the file once. Never draw or invent a logo |
-| `Name at the end:` | shown on the end card, exactly as written |
-| `Language:` | language of the captions and of your messages |
-| `About:` | the topic, helps you spell names and choose key words |
-| `Video:` | a link, or a file they choose on their computer |
+If something is missing, or `node` itself is not found, follow `shared/setup.md`. Installing takes one question with everything in it, then one yes.
 
-- A link must be one the user owns and can download (Drive, Dropbox, a direct file) and open to anyone who has it. For an Instagram, TikTok or YouTube link, ask for the original file: it is sharper and it is theirs.
-- No video given: look for one in the open folder. If there is none, say a window is opening and run `REEL pick video`. Nothing is uploaded.
-- No style named: read the table, suggest one in a sentence, and show `scripts/styles/preview.jpg` if it helps.
+## 2. Start from the message
 
-## 2. The style
+Save the pasted message exactly as it is in a text file in a temporary folder, then run `reel start --request <that file>` from the folder that is open. The kit reads the style, colours, captions, pace, length, ending, language and video from it. It finds the video in the open folder, downloads a link, or opens a window where they choose the file. Before a window opens, say so in one line.
 
-Open only the file of the chosen style.
+It listens to the video, cuts pauses and failed takes, writes the edit, and prints every word with its id. The first line it prints is the folder of the edit, in Movies (Mac) or Videos, under Reel Studio.
 
-| Style | File | Best for |
-|---|---|---|
-| Rose Script | `styles/rose-script.md` | product demos, lifestyle, before and after |
-| Paper Doll | `styles/paper-doll.md` | personal stories, introductions, humor |
-| Paper Lab | `styles/paper-lab.md` | explainers, steps, numbers |
-| Two Tone | `styles/two-tone.md` | news, tools, strong opinions |
+The choices in the message are final. Do not ask about them again. Ask only when:
+- the video is missing, will not open, or is longer than 2 minutes (then ask which part to use)
+- `Logo: yes` and there is no logo file yet: ask for it once, and go on without it if they have none here
+- a name or a word cannot be understood from the sound and it matters
 
-The scripts draw the core of each style: background, colors, fonts, captions, title, zooms and the cards in step 4. The style file describes the full look. Use it to choose the words, the cards and their order, and to judge the result. Never promise a piece the scripts cannot draw. If the user asks for one, say it is not in the kit yet.
+No message, only a video and a wish? Look at `styles/preview.jpg` in the scripts folder, suggest the style that fits, and run `reel start <video or link> --style <name> --lang <en|fr|ar>`.
 
-## 3. Start
+Use only a video that is theirs or that they may use. For a link to a post (Instagram, TikTok, YouTube), ask for the original file: it is sharper and it is theirs.
 
-1. **Set up.** Follow `shared/setup.md`. Installing anything needs one yes.
-2. `REEL start "<video or link>" --style <id> --lang <en|fr|ar> --out "<folder of the video>/edit/<short name>"`. It listens to the video, cuts silences and failed takes, and prints every word with its id. Always name the language when you know it. For a link, use the open folder.
-3. For Arabic or French, read `shared/languages.md`.
+## 3. Make the edit
 
-## 4. Edit, in the edit folder
+Read `styles/<style>.md` first. It says what makes that style work and what to avoid. For Arabic or French, read `shared/languages.md` too. Then work in the folder the kit made:
 
-**`transcript.json`**: read all of it and correct misheard words in `text`. Never change `id`, `start` or `end`, and never add or remove entries. An empty `text` hides a word. Speech tools mishear Arabic often: compare every line with the topic, and ask the user about words you cannot be sure of.
+**`transcript.json`**: read all of it and correct misheard words in `text`. Never change `id`, `start` or `end`, and never add or remove entries. An empty `text` hides a word.
 
 **`edit.json`**:
+- `segments`: `keep: false` cuts a part. The kit already cut pauses and repeated takes. Check its choices: the last complete take is usually the good one. Cut slow hellos, false starts and asides. If the message asks for 60 or 30 seconds, keep the strongest parts up to that length. Never cut in a way that changes what they mean.
+- `title`: `{"text": "First line\n*second line*", "until": "w8"}`. Two short lines from their own first sentence, saying what the viewer gets or asks. It leaves with word `until`.
+- `keywords`: ids of the words that carry the meaning, one in a sentence at most, and none in a sentence that has no strong word.
+- `cards`: each appears from word `from` to word `to`. See the table.
+- `focus`: `{"x": 0.5, "y": 0.5, "face": 0.46}`. `x`, `y`: the part of a wide video to keep. `face`: how far down the picture the eyes are, from 0 to 1. Look at a frame and set it, so zooms and cards stay on the face.
+- `end`: already filled from the message. The kit adds the last card by itself.
 
-- `segments`: `keep` false takes a part out. Check every part the scripts cut: the last complete take is usually the good one. `start` and `end` can be trimmed. `shared/plan-and-cuts.md` says how to choose.
-- `title`: `{"text": "First line\n*second line*", "until": "w8"}`. Two short lines, from what the person says.
-- `keywords`: word ids to highlight, about one in each sentence.
-- `focus`: `{"x": 0.5, "y": 0.5}`, the part of a wide video to keep. 0 is left or top, 1 is right or bottom.
-- `cards`: each has `from` and `to` word ids and shows while those words are said.
-
-| Card | For |
+| Card | Use it for |
 |---|---|
-| `{"kind": "point", "n": 1, "text": "Start with the *result*", "from": "w20", "to": "w26"}` | a numbered step |
-| `{"kind": "tags", "text": "It does *all this*", "items": [{"at": "w3", "text": "Hooks"}], "from": "w0", "to": "w9"}` | a spoken list, each item on its own word |
-| `{"kind": "alert", "items": [{"at": "w23", "text": "Part two?"}], "from": "w23", "to": "w30"}` | messages that pop up |
-| `{"kind": "stat", "value": 1200, "before": "", "after": "", "text": "views this week", "from": "w39", "to": "w44"}` | a true number the person said |
-| `{"kind": "photo", "file": "photo.jpg", "text": "optional", "from": "w10", "to": "w16"}` | their own photo, copied into the edit folder. `REEL pick photo` opens a window |
-| `{"kind": "cta", "text": "Save this", "from": "w45"}` | the last line. No `to` |
+| `{"kind":"point","n":1,"text":"Start with the *result*","from":"w34","to":"w37"}` | a step or a reason they count, in 2 to 5 words. Leave out `n` for a single point |
+| `{"kind":"tags","text":"It does *all this*","from":"w0","to":"w9","items":[{"at":"w3","text":"Covers"}]}` | things they list one after another. Each tag comes with its word |
+| `{"kind":"stat","value":30,"before":"","after":" days","text":"without a break","from":"w5"}` | a number they say, never another one. One or two words of text |
+| `{"kind":"alert","from":"w1","to":"w9","items":[{"at":"w2","text":"New message"}]}` | messages or notifications they talk about, in their words |
+| `{"kind":"thing","thing":"stopwatch","label":"3 seconds","from":"w22","to":"w26"}` | an object that acts out the sentence. Several, each on its word: `"things":[{"thing":"camera","at":"w17"},{"thing":"film","at":"w21"}]` |
+| `{"kind":"grid","count":30,"text":"every day","from":"w3","to":"w8"}` | an amount they say, one mark at a time. Up to 31 is a calendar. `"on":3` lights only the first 3, `"shape":"dot"` or `"phone"` changes the marks |
+| `{"kind":"cross","items":[{"at":"w17","text":"your camera"},{"at":"w20","text":"your content"}],"from":"w16","to":"w21"}` | things that are **not** the answer: each is struck out. With `"keep":true` the last one stays |
+| `{"kind":"versus","left":{"text":"more videos","thing":"film"},"right":{"text":"better start","thing":"rocket","at":"w31"},"from":"w27","to":"w32"}` | a before and an after, a wrong way and a right way |
+| `{"kind":"typing","text":"why does nobody watch?","from":"w42","to":"w48"}` | a question people search or ask |
+| `{"kind":"phone","text":"3 *hooks*","from":"w27","to":"w32"}` | anything about posting or being watched: their own video plays inside a phone |
+| `{"kind":"split","count":4,"from":"w38","to":"w41"}` | a short beat, 1 to 2 seconds: the person in 2, 3, 4 or 6 pictures. Once in a video at most |
+| `{"kind":"photo","file":"photo.jpg","text":"","from":"w8","to":"w12"}` | their own photo or screenshot, copied into the folder. Only if they gave one |
 
-Asterisks mark the highlighted words in titles and cards. Nothing on screen may be made up.
+`reel things` prints the names of the 112 objects. Any `point`, `stat` or `alert` can carry one too: `"thing":"trophy"`. Take the plain, literal object for the word they say.
 
-**`brand.json`**: colors, name, logo and font. `shared/brand.md`.
+Stars mark the word that stands out. What to build from the kind of video in the message:
+- **steps**: a `point` for each step, on the words that say it.
+- **story**: few cards. A title that opens the question, then let the face carry it.
+- **offer**: `tags` for what people get, a `stat` only for a number they say.
+- **view**: open on their strongest sentence, a title that takes a side, few cards.
 
-## 5. Look, make, check
+**What makes it strong:** show the sentence, do not write it again. Go through the video sentence by sentence and ask "which object, amount or comparison is this?". In a video of 20 seconds, 5 to 7 cards of at least 4 different kinds feels alive; the same kind three times in a row feels like a slide show. Let the face alone carry the most personal sentence. Never two cards at once.
 
-1. `REEL make "<edit folder>" --look` makes still frames. Open `contact-sheet.jpg` in the folder it prints: the face is in the frame and free, no text is cut, highlights sit on the right words. Fix and look again.
-2. `REEL make "<edit folder>"` makes the video and checks the file. Fix every line that says FAIL, or tell the user.
-3. Go through `shared/check.md` and `shared/captions.md`. The first full video is a draft, not the result.
-4. Open the video for them. In three lines: what you cut, the length before and after, what you checked. Say that you cannot hear the sound, and ask what they want to change.
+**More in `edit.json`:** `"dusk":[{"from":"w7","to":"w21"}]` turns the light to evening while they talk about the problem, and it comes back with the answer. `"sound":"off"` takes away the small sounds. `"light":false` leaves dull footage as it is. `"cutout":false` never cuts the person out.
 
-The user does not have to approve a plan first: the original is never touched, so show a finished first version and let them react to it. Ask before the cut only when a part changes the meaning.
+**`brand.json`**: filled from the message. `logo` is the name of a file in the folder.
 
-## Changes
+## 4. Look, fix, then make
 
-Change only what they asked and keep everything else. Before you make it again, copy the last video to `reel-<style>-v1.mp4`, then `-v2`, so no version is lost.
+1. `reel make <folder> --look` writes still pictures: some from all over the video, and one of every card. Open them and check against `shared/check.md`. Fix what looks worst and look again. This is quick, so do it until it is right.
+2. `reel make <folder>` makes the finished video, a few minutes. The first time it also cuts the person out of the picture, which is the slow part and is kept for the next versions. Say so in one line before you start. It prints checks. Fix every line marked FAIL, or tell the person about it. `--` means it could not be checked.
+3. Open `frames.jpg` and look once more.
+
+## 5. Show it
+
+Open the finished video for them. Then, in a few lines: where the file is, its length before and after, what you cut, and anything still weak. Say that you cannot hear it and that small quiet sounds were added on the cards, so they should listen once before posting. Ask what they want to change.
+
+They never have to post through you. Do not post or send the video anywhere.
+
+## 6. Changes
+
+Find the smallest change that does it, keep everything else, look, and make again. Earlier versions stay: copy the finished video to `reel-v1.mp4` before you make a new one.
 
 | They say | Change |
 |---|---|
-| "Keep that sentence" | `keep` of that segment |
-| "That word is wrong" | `text` in the transcript |
-| "Try another style" | `REEL make "<edit folder>" --style <id>` |
-| "Use my colors" | `brand.json` |
-| "Bigger title", "slower" | copy the style's folder in `scripts/styles/` under a new name, change its `style.css` or `style.json`, use the new name |
+| "Bring that sentence back" | `keep` of that part |
+| "That word is wrong" | `text` in `transcript.json` |
+| "Bigger words" | `"captions": "big"` in `edit.json`, or `"bigger"` when it is `big` already |
+| "Another colour" | `look` in `edit.json` (the names are in the style file), or `brand.json` |
+| "Slower" or "faster" | `"pace": "calm"` or `"fast"` in `edit.json` |
+| "No sounds" | `"sound": "off"` in `edit.json` |
+| "Another style" | `reel make <folder> --style <name>` |
+| "Another ending" | `end` in `edit.json`: `{"kind":"save"}`, `follow`, `opinion`, `none`, or `{"kind":"comment","word":"GUIDE"}` |
 
 ## Always
 
-- The original video is never changed, moved or deleted.
-- Edit only a video that is theirs or that they may use.
-- The voice leads, pictures follow. If a picture idea fights the voice, drop it.
-- Never cover the eyes or the mouth, except where the style file allows a short moment.
-- Text on screen says what the person said, or what the user gave you. Never invent a number, a result, a quote or a review.
-- No music or sound effect unless they ask. The scripts do not add any, so say so.
-- If they send a Reel they like, take its pace, layout and mood. Never copy its text, footage, logo or music.
-- Ask before you install, pay, upload, post, send or delete anything. The user posts the Reel, not you.
-
-## Done means
-
-The video plays from start to end, 1080 x 1920, captions in time and spelled right, nothing important under the Instagram buttons, the brand and the name on the end card right, the original untouched, and you have looked at frames from every part. Then tell them: where the file is, how long it is, what you checked, and anything still weak.
+- Words on the screen are what the person said or gave you. Never invent a number, a result, a quote, a review or a message.
+- Never cover the eyes or the mouth.
+- The kit adds small sounds on the cards, and no music. If they ask, tell them to add a sound inside Instagram or TikTok when they post: that way they may use it.
+- Ask before you install, pay, upload, send or delete anything.

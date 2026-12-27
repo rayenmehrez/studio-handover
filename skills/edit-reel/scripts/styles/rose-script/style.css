@@ -1,42 +1,83 @@
 /* Rose Script: a thin condensed word, then a handwritten one that writes itself on. */
-.cap{left:0;right:0;bottom:560px;text-align:center}
-.cap p{display:inline-block;white-space:nowrap;background:var(--accent);color:var(--onaccent);font-family:var(--head);font-size:62px;line-height:1.15;padding:14px 40px 18px;border-radius:60px;opacity:calc(var(--in)*(1 - var(--out)));transform:scale(calc(.94 + var(--in)*.06))}
-.cap .w>span{opacity:calc(.35 + var(--on)*.65)}
+:root{--stagebg:color-mix(in srgb,var(--accent) 24%,#74203f);--zt:150px;--zh:730px;--rad:44px;--lift:0 30px 70px rgba(50,14,30,.4);--obj:drop-shadow(0 22px 26px rgba(60,14,34,.32));--say:var(--paper);--word:color-mix(in srgb,var(--accent) 55%,#c43e68)}
+#bg{background:radial-gradient(70% 36% at 18% 8%,color-mix(in srgb,var(--accent) 60%,transparent),transparent),radial-gradient(60% 40% at 96% 40%,color-mix(in srgb,#a33a5a 62%,transparent),transparent),var(--stagebg)}
+#mat{box-shadow:0 0 0 calc(var(--big)*10px) color-mix(in srgb,var(--paper) 88%,transparent),0 -20px 80px rgba(40,8,22,.4)}
+/* The pink writing needs a dark place: the room dims while a title is up, the person stays bright in front of it. */
+#shade{background:linear-gradient(rgba(52,18,28,.78),rgba(52,18,28,.52) 26%,transparent 50%);opacity:calc(var(--busy)*(1 - var(--big)))}
+/* Evening light. */
+#foot::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(74,84,176,.62),rgba(58,46,120,.66));mix-blend-mode:multiply;opacity:var(--dusk)}
+.cap{left:0;right:0;top:var(--cap);text-align:center}
+.cap p{display:inline-block;white-space:nowrap;background:var(--accent);color:var(--onaccent);font-family:var(--head);font-size:calc(74px*var(--cs));line-height:1.15;padding:14px 44px 20px;border-radius:60px;opacity:calc(var(--in)*(1 - var(--out)));transform:scale(calc(.94 + var(--in)*.06))}
+.cap .w>span{opacity:calc(.42 + var(--on)*.58)}
 .cap .key>span{font-weight:700}
-.title,.card.point,.card.cta,.card.tags,.card.stat{left:60px;right:60px;top:230px;text-align:center;opacity:calc(1 - var(--out));filter:drop-shadow(0 3px 14px rgba(40,10,25,.45))}
+.title,.card.point,.card.cta,.card.tags,.card.stat{left:60px;right:60px;top:auto;bottom:calc(1920px - max(var(--crown),470px) + 24px);text-align:center;opacity:calc(1 - var(--out));filter:drop-shadow(0 3px 14px rgba(40,10,25,.45))}
 .title .line p,.point p,.cta p,.tags p{display:inline-block;white-space:nowrap;color:var(--paper);font-size:132px;line-height:1;letter-spacing:-.02em;text-shadow:none;opacity:var(--in)}
-.title .line+.line{margin-top:-34px;transform:translateX(70px)}
-.title .line+.line p,.point .key>span,.tags .key>span,.stat p,.cta .key>span{font-family:var(--body);font-weight:400;color:var(--accent);letter-spacing:0}
+.title .line+.line{margin-top:-6px;transform:translateX(36px)}
+.title .line+.line p,.point .key>span,.tags .key>span,.stat p,.cta .key>span{font-family:var(--body);font-weight:400;color:var(--lite);letter-spacing:0}
 .title .line+.line p{font-size:176px;line-height:1.15;padding:0 40px;opacity:1;clip-path:inset(-20% calc((1 - var(--in))*100%) -20% 0)}
-[dir=rtl] .title .line+.line{transform:translateX(-50px)}
+[dir=rtl] .title .line+.line{margin-top:-24px;transform:translateX(-30px)}
 [dir=rtl] .title .line+.line p{clip-path:inset(-20% 0 -20% calc((1 - var(--in))*100%))}
 .title .key>span{color:inherit}
 .point .row{display:flex;align-items:center;justify-content:center;gap:34px}
 .point em{font-style:normal;font-size:60px;width:96px;height:96px;line-height:96px;border-radius:50%;background:var(--accent);color:var(--onaccent);transform:scale(var(--in))}
-.point p{font-size:112px;line-height:1.1}
+.point p{font-size:112px;line-height:1.1;white-space:normal;text-wrap:balance;max-width:800px}
 .point .key>span,.tags .key>span{font-size:1.32em;line-height:.8}
-.cta p{position:relative;font-family:var(--body);font-size:190px;line-height:1.2;padding:0 60px;color:var(--paper)}
-.cta p::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:44%;height:44%;background:var(--accent);opacity:.9;border-radius:46% 54% 38% 62%/70% 40% 60% 30%;transform:rotate(-2deg) scaleX(var(--in));transform-origin:0 50%}
-.cta .key>span{color:inherit}
-.cta small{display:block;margin-top:6px;color:var(--paper);font-size:52px}
+.cta p{position:relative;font-family:var(--body);font-size:180px;line-height:1.2;padding:0 96px;color:var(--onaccent)}
+.cta p::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:16%;height:76%;background:var(--accent);opacity:.9;border-radius:46% 54% 38% 62%/70% 40% 60% 30%;transform:rotate(-2deg) scaleX(var(--in));transform-origin:0 50%}
+.cta .key>span{color:inherit;font-family:var(--head);font-size:.82em;letter-spacing:.01em}
+[dir=rtl] .cta .key>span{font-family:inherit;font-size:1em}
+.cta .cl+.cl{margin-top:-14px}
+.cta .cl+.cl p,[dir=rtl] .cta .cl+.cl p{font-size:96px;font-family:var(--head);line-height:1.3;color:var(--paper)}
+.cta .cl+.cl p::before{display:none}
+.cta small{display:block;margin-top:14px;color:var(--paper);font-size:52px}
 [dir=rtl] .title .line p{font-size:100px;line-height:1.4;letter-spacing:0}
 [dir=rtl] .title .line+.line p{font-size:136px;line-height:1.5}
 [dir=rtl] .point p,[dir=rtl] .tags p{font-size:88px;line-height:1.5;letter-spacing:0}
 [dir=rtl] .cta p{font-size:140px;line-height:1.7;color:var(--onaccent)}
 [dir=rtl] .cta p::before{top:12%;height:84%;border-radius:40% 60% 46% 54%/60% 50% 50% 40%}
-/* List pills: a loose row above the head, so a talking face is never covered. */
-.tags ul{gap:14px 18px;margin-top:16px}
-.alert li{font-family:var(--head);font-size:60px}
-[dir=rtl] .alert li{font-size:48px}
-.tags li{font-family:var(--head);font-weight:400;font-size:64px;padding:8px 40px 12px;rotate:-1.2deg}
+/* List pills: loose rows, one new pill for each spoken word. */
+.tags ul{gap:16px 18px;margin-top:34px}
+.tags li{font-family:var(--head);font-weight:400;font-size:62px;padding:8px 38px 12px;rotate:-1.2deg}
 .tags li:nth-child(even){rotate:1.2deg;translate:0 10px}
-[dir=rtl] .tags li{font-size:52px}
-.stat strong{color:var(--paper);font-weight:400;font-size:280px;letter-spacing:-.03em}
-.stat p{font-size:120px;margin-top:-30px;color:var(--paper)}
-.card.photo{left:200px;right:200px;top:150px;opacity:calc(var(--in)*(1 - var(--out)));transform:translateY(calc((1 - var(--in))*80px)) rotate(-3deg)}
+[dir=rtl] .tags li{font-size:50px}
+.alert li{font-family:var(--head);font-size:58px}
+[dir=rtl] .alert li{font-size:46px}
+.stat strong{color:var(--paper);font-weight:400;font-size:220px;letter-spacing:-.03em}
+.stat p{font-size:104px;line-height:1.2;margin-top:-10px}
+.photo figure{position:relative;width:700px;transform:translateY(calc((1 - var(--pop))*-700px)) rotate(-3deg)}
 .photo figure{background:var(--paper);padding:20px;border-radius:44px;box-shadow:0 24px 60px rgba(60,20,40,.35)}
-.photo img{display:block;width:100%;height:400px;object-fit:cover;border-radius:30px}
+.photo img{display:block;width:100%;height:470px;object-fit:cover;border-radius:30px}
 .photo figcaption{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;background:var(--accent);color:var(--onaccent);font-size:54px;line-height:1.2;padding:12px 36px 16px;border-radius:50px}
 #logo{position:absolute;top:150px;left:60px;height:70px}
-/* A warm shade behind the title, only while text is there, so the pink writing reads on a light wall. */
-#art::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(74,42,54,.62),rgba(74,42,54,.4) 25%,transparent 33%);opacity:var(--busy)}
+
+/* Titles go behind the head, so they may touch the hair. */
+#behind .title,#behind .card.stat{bottom:calc(1920px - var(--crown) - 34px)}
+.big.title,.big.point,.big.stat,.big.tags{bottom:auto;top:var(--zt);height:var(--zh);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.card.cta{bottom:auto;top:170px}
+.v .say{font-family:var(--body);font-size:150px;line-height:1.1;color:var(--lite)}
+[dir=rtl] .v .say{font-size:112px;line-height:1.5}
+.crossed li{font-size:150px;letter-spacing:-.02em}
+[dir=rtl] .crossed li{font-size:104px;letter-spacing:0;line-height:1.4}
+.crossed .keep{font-family:var(--body);font-size:190px;line-height:1.1;color:var(--lite);letter-spacing:0}
+[dir=rtl] .crossed .keep{font-size:140px}
+.obj em{font-family:var(--head);font-size:76px;border-radius:50px;padding:8px 44px 14px}
+.side strong{font-size:92px;letter-spacing:-.01em}[dir=rtl] .side strong{font-size:58px}
+.grid header{font-size:84px;padding:26px 30px 18px}[dir=rtl] .grid header{font-size:56px}
+.grid li{font-size:50px}
+.type{font-family:var(--head);font-size:88px}[dir=rtl] .type{font-size:56px}
+/* With a stage of its own the writing fills it. */
+.big.title .line p{font-size:210px}
+.big.title .line+.line p{font-size:300px}
+[dir=rtl] .big.title .line p{font-size:150px}[dir=rtl] .big.title .line+.line p{font-size:200px}
+.big.stat strong{font-size:560px;line-height:1}
+.big.stat p{font-size:170px}
+.big.point .row{flex-direction:column;gap:26px}
+.big.point em{font-size:110px;width:170px;height:170px;line-height:170px}
+.big.point p{font-size:180px;line-height:.98;max-width:940px}
+[dir=rtl] .big.point p{font-size:124px;line-height:1.4}
+.big.cta{top:var(--zt);height:var(--zh);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.big.cta p{font-size:280px}[dir=rtl] .big.cta p{font-size:200px}
+.big.cta .cl+.cl p,[dir=rtl] .big.cta .cl+.cl p{font-size:130px}
+.crossed li{font-size:200px}[dir=rtl] .crossed li{font-size:130px}
+.card.phone .say{font-size:210px}[dir=rtl] .card.phone .say{font-size:130px}
+[dir=rtl] .big.point p{font-size:164px;line-height:1.35}

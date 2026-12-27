@@ -32,34 +32,35 @@
     ],
     "arabic": [
       {
-        "family": "Cairo",
+        "family": "IBM Plex Sans Arabic",
         "files": [
           {
             "weight": 400,
-            "path": "@fontsource/cairo/files/cairo-arabic-400-normal.woff2"
+            "path": "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2"
           },
           {
             "weight": 400,
-            "path": "@fontsource/cairo/files/cairo-latin-400-normal.woff2",
-            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+            "path": "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
           },
           {
             "weight": 700,
-            "path": "@fontsource/cairo/files/cairo-arabic-700-normal.woff2"
+            "path": "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2"
           },
           {
             "weight": 700,
-            "path": "@fontsource/cairo/files/cairo-latin-700-normal.woff2",
-            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+            "path": "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-700-normal.woff2",
+            "range": "U+0020-0040,U+00AB,U+00BB"
           }
         ]
       }
     ]
   },
   "captions": {
-    "maxWords": 3,
-    "maxChars": 18,
-    "width": 940
+    "maxWords": 4,
+    "maxChars": 22,
+    "width": 940,
+    "reveal": "grow"
   },
   "title": {
     "width": 900
@@ -72,5 +73,46 @@
   "enter": 0.45,
   "leave": 0.15,
   "word": 0.12,
-  "grade": "eq=contrast=1.03:saturation=.95"
+  "grade": "eq=contrast=1.03:saturation=.95",
+  "looks": {
+    "orange": {},
+    "teal": {
+      "accent": "#2F8F83"
+    },
+    "blue": {
+      "accent": "#3F6FD1",
+      "paper": "#EEF1F6"
+    }
+  },
+  "person": "frame",
+  "popout": true,
+  "moveOn": "busy",
+  "wipe": "",
+  "stageZoom": 0.3,
+  "layout": {
+    "rest": {
+      "f": [
+        70,
+        470,
+        70,
+        250
+      ],
+      "rad": 44,
+      "crown": 360,
+      "head": 620,
+      "cap": 1470
+    },
+    "stage": {
+      "f": [
+        70,
+        1075,
+        70,
+        215
+      ],
+      "rad": 44,
+      "crown": 955,
+      "head": 400,
+      "cap": 1540
+    }
+  }
 }

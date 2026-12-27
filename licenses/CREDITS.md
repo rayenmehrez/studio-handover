@@ -1,9 +1,10 @@
 # Credits
 
-- Editing method: the "opus-56-video" skill by Rayen Mehrez (MIT, `opus-56-skills-MIT.txt`). Rewritten here in plain words, for any Claude model.
-- `skills/3d-taste`: based on [world-taste](https://github.com/StarKnightt/world-taste), Copyright (c) 2026 Prasenjit Nayak, MIT, in `world-taste-MIT.txt`. Only the introduction was changed.
-- The cut, sound fade and caption order rules in it follow the "video-use" skill, Copyright (c) 2026 Browser Use, MIT. Its license is in `video-use-MIT.txt`.
-- No font files are in this folder. The free fonts (SIL Open Font License) are installed by npm, each with its own license.
-- Installed on the user's computer, not included here: HyperFrames (Apache 2.0), whisper.cpp and its speech model (MIT), FFmpeg (LGPL or GPL, by build).
-- Thmanyah for Arabic is downloaded by the user from font.thmanyah.com. Its license does not allow sharing the files.
-- No text or code from HyperFrames, Remotion, media-use, rea-video or any creator's video is in this folder.
+- Editing method: the "opus-56-video" skill by Rayen Mehrez (MIT, `opus-56-skills-MIT.txt`), rewritten in plain words for any Claude model.
+- Rules for cuts, sound fades and caption order follow the "video-use" skill, Copyright (c) 2026 Browser Use, MIT, `video-use-MIT.txt`.
+- `skills/3d-taste`: based on [world-taste](https://github.com/StarKnightt/world-taste), Copyright (c) 2026 Prasenjit Nayak, MIT, `world-taste-MIT.txt`. Only the introduction was changed.
+- Installed on the user's computer after their yes, and not inside this plugin: HyperFrames (Apache 2.0), the fonts from Fontsource (SIL Open Font License), whisper.cpp and its speech model (MIT), FFmpeg (LGPL or GPL, by build).
+- The 3D objects in `skills/edit-reel/scripts/things`: Fluent Emoji, Copyright (c) Microsoft Corporation, MIT, `fluent-emoji-MIT.txt`.
+- The small sounds come with HyperFrames and are from Pixabay (Pixabay Content License, free in finished videos, not to be sold on their own).
+- Cutting the person out: the U2-Net human segmentation model (Apache 2.0) through onnxruntime (MIT), installed after the user's yes.
+- The person in `preview.jpg` is drawn. No creator's video, text, logo or music is in this folder.

@@ -2,7 +2,7 @@
 import { join } from 'node:path';
 import { rmSync } from 'node:fs';
 import { findSpeech, wordsFromWhisper } from './edit.mjs';
-import { H, W, loudness, probe, run, transcribe, voice } from './media.mjs';
+import { H, W, loudness, probe, run, speechModel, transcribe, voice } from './media.mjs';
 
 const plain = (t) => t.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]/gu, '');
 
@@ -20,6 +20,7 @@ export function verify(file, line, language, dir) {
   const gap = Math.max(0, ...gaps, speech[0]?.start ?? 9);
   add('No long silence', gap < 0.7, `longest ${gap.toFixed(2)} s`);
   // Listen to the finished file again and compare when each word is heard with when it is shown.
+  if (!speechModel()) { rmSync(wav); add('Captions on the voice', null, 'not checked, the speech model is missing'); return { checks, sheet: frames(file, info, dir) }; }
   const heard = wordsFromWhisper(transcribe(wav, language, join(dir, 'check')).json, findSpeech(samples, rate, { minSilence: 0.1, minSpeech: 0.04 }));
   rmSync(wav);
   const off = [];
@@ -32,7 +33,11 @@ export function verify(file, line, language, dir) {
   off.sort((a, b) => a - b);
   const p90 = off[Math.floor(off.length * 0.9)] ?? 9;
   add('Captions on the voice', off.length >= line.words.length * 0.5 && p90 < 0.25, `${off.length} of ${line.words.length} words matched, 9 in 10 within ${p90.toFixed(2)} s`);
+  return { checks, sheet: frames(file, info, dir) };
+}
+
+function frames(file, info, dir) {
   const sheet = join(dir, 'frames.jpg');
   run('ffmpeg', ['-v', 'error', '-y', '-i', file, '-vf', `fps=12/${info.duration},scale=360:-1,tile=6x2:padding=8`, '-frames:v', '1', '-q:v', '3', sheet]);
-  return { checks, sheet };
+  return sheet;
 }

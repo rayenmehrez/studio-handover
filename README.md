@@ -1,45 +1,33 @@
 # Studio Handover
 
-Video editing styles for the Lumina Video studio. Claude takes one talking video and gives back a finished vertical Reel, in English, French or Arabic.
-
-## Styles
+The editing half of the Second Brain Video studio. The creator picks a style on the page, taps a few choices and copies one message. Claude reads that message with this plugin and gives back a finished vertical Reel, in English, French or Arabic.
 
 | Style | Feels like |
 |---|---|
+| [Two Tone](skills/edit-reel/styles/two-tone.md) | a friend with news |
 | [Rose Script](skills/edit-reel/styles/rose-script.md) | a pretty, fast diary that also sells |
-| [Paper Doll](skills/edit-reel/styles/paper-doll.md) | a funny pop-up book with you as a sticker on the page |
-| [Paper Lab](skills/edit-reel/styles/paper-lab.md) | a bright desk where the idea is built out of paper |
-| [Two Tone](skills/edit-reel/styles/two-tone.md) | a sharp friend telling you the news |
+| [Paper Doll](skills/edit-reel/styles/paper-doll.md) | a funny pop-up book with you in it |
+| [Paper Lab](skills/edit-reel/styles/paper-lab.md) | a good teacher with a paper desk |
 
-Each style is one file. The parts they share (cuts, captions, Arabic and French, brand, checks) are in `skills/edit-reel/shared/`.
+Also inside: `3d-taste`, art direction for 3D scenes. It stays quiet unless someone asks for 3D.
 
-Also inside: `3d-taste`, art direction for 3D scenes. It stays quiet unless the user asks for 3D.
+## Use
 
-## Install
+1. In the Claude desktop app: **Customize > Plugins > Add > Add marketplace**, paste `rayenmehrez/studio-handover`, turn on **studio-handover**.
+2. **Code > Local**, choose the folder with the video.
+3. Paste the message from the Video studio page and send it.
 
-You need a computer, the Claude desktop app and a paid Claude plan.
+The first time, Claude asks once to install free tools (about 900 MB). It needs a computer: Mac with macOS, or Windows 10 or newer. A phone or a cloud session cannot do it.
 
-1. In the Claude app, open **Customize > Plugins > Add > Add marketplace**.
-2. Paste `rayenmehrez/studio-handover` and add it.
-3. Turn on **studio-handover**.
+## What is where
 
-In Claude Code, one line does the same:
+- `skills/edit-reel/SKILL.md`: how Claude works, step by step
+- `skills/edit-reel/styles/`: one file for each style
+- `skills/edit-reel/shared/`: setup, checks, Arabic and French
+- `skills/edit-reel/scripts/`: the editing kit. `reel.mjs` cuts, cuts the person out, times the captions, draws and checks the video. Everything runs on the person's computer and nothing is uploaded
 
-```
-/plugin install studio-handover --marketplace rayenmehrez/studio-handover
-```
+The words the page writes and the words the kit reads are in one place: `scripts/lib/request.mjs`. Change both together.
 
-Then open **Code > Local**, choose the folder with your video, and type `/edit-reel`. The first time, Claude asks once before it installs the video tools.
+## License
 
-Arabic videos use the free font [Thmanyah](https://font.thmanyah.com). Claude opens its page, you press download, and the font is installed by itself.
-
-## Status
-
-- The video file stays on your computer. Claude reads its words and looks at some still pictures from it.
-- Tested on a Mac with drawn sample videos in English, French and Arabic. Not yet tested on Windows or with many real videos.
-- The scripts draw the core of each style, not yet every piece described in its file.
-- Tests: `npm ci && npm test` in `skills/edit-reel/scripts/`.
-
-## Credits
-
-See [licenses/CREDITS.md](licenses/CREDITS.md).
+Not open source. The repository is public so that people can install the plugin. See [licenses/CREDITS.md](licenses/CREDITS.md) for the parts by others.

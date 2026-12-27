@@ -10,7 +10,14 @@
     "ink": "#17294A",
     "paper": "#FFFDF6",
     "accent": "#EC92AA",
-    "onaccent": "#17294A"
+    "onaccent": "#17294A",
+    "p1": "#F6C5D1",
+    "p2": "#F4F1ED",
+    "p3": "#BAD4DA",
+    "p4": "#B5B357",
+    "p5": "#C3C06F",
+    "p6": "#C4B8D1",
+    "word": "#C93E66"
   },
   "fonts": {
     "latin": [
@@ -36,7 +43,7 @@
           {
             "weight": 400,
             "path": "@fontsource/marhey/files/marhey-latin-400-normal.woff2",
-            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+            "range": "U+0020-0040,U+00AB,U+00BB"
           },
           {
             "weight": 700,
@@ -45,7 +52,7 @@
           {
             "weight": 700,
             "path": "@fontsource/marhey/files/marhey-latin-700-normal.woff2",
-            "range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"
+            "range": "U+0020-0040,U+00AB,U+00BB"
           }
         ]
       }
@@ -54,7 +61,8 @@
   "captions": {
     "maxWords": 4,
     "maxChars": 20,
-    "width": 730
+    "width": 730,
+    "reveal": "grow"
   },
   "title": {
     "width": 860
@@ -69,5 +77,67 @@
   "enter": 0.4,
   "leave": 0.12,
   "word": 0.1,
-  "grade": "eq=contrast=1.03:saturation=1.08"
+  "grade": "eq=contrast=1.03:saturation=1.08",
+  "looks": {
+    "sweet": {},
+    "fresh": {
+      "p1": "#CFE3C4",
+      "p2": "#F4F1ED",
+      "p3": "#BAD4DA",
+      "p4": "#F0D68A",
+      "p5": "#F6E3AC",
+      "p6": "#A9C9D6",
+      "accent": "#8FC3B5",
+      "word": "#1F6F73"
+    },
+    "night": {
+      "p1": "#2A4A6E",
+      "p2": "#33557B",
+      "p3": "#24405F",
+      "p4": "#4A4472",
+      "p5": "#544E7E",
+      "p6": "#1B3552"
+    }
+  },
+  "person": "sticker",
+  "moveOn": "busy",
+  "wipe": "paint",
+  "outline": 15,
+  "stageZoom": 0.3,
+  "layout": {
+    "rest": {
+      "f": [
+        130,
+        230,
+        130,
+        280
+      ],
+      "rad": 380,
+      "crown": 520,
+      "head": 560,
+      "cap": 1500,
+      "free": {
+        "crown": 640,
+        "head": 640,
+        "cap": 400
+      }
+    },
+    "stage": {
+      "f": [
+        130,
+        960,
+        130,
+        280
+      ],
+      "rad": 380,
+      "crown": 1040,
+      "head": 420,
+      "cap": 1500,
+      "free": {
+        "crown": 1030,
+        "head": 440,
+        "cap": 872
+      }
+    }
+  }
 }

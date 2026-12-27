@@ -101,29 +101,58 @@ export function retime(words, segments) {
   return { words: out, cuts, duration: round(at) };
 }
 
-/** Caption groups. A long sentence is split evenly so no group is left with one stray word. */
-export function groupCaptions(words, { maxWords = 4, maxChars = 24, pause = 0.25, cuts = [] } = {}) {
+// Little words that belong to the word after them: a caption that stops on one reads broken.
+const WEAK = new Set(('a an the to of in on at for from with and or but is are was be your my our his her their its it this that not they we you i if so as by '
+  + 'le la les un une des du de et ou à au aux en dans sur pour par avec ce cette ces ton ta tes mon ma mes son sa ses que qui ne pas est sont tu je il elle on nous vous c\'est '
+  + 'في من على إلى الى عن مع أو او و ثم أن ان إن لا ما هذا هذه كل يا هو هي اللي بس').split(' '));
+const weak = (w) => WEAK.has(w.text.toLowerCase().replace(/[^\p{L}\p{N}']/gu, ''));
+const size = (ws) => ws.map((w) => w.text).join(' ').length;
+
+/** Splits a run of words into lines of even length that end where a person would breathe. */
+export function splitWords(run, maxWords, maxChars) {
+  const n = Math.max(Math.ceil(run.length / maxWords), Math.ceil(size(run) / maxChars)), ideal = size(run) / n;
+  const best = [{ cost: 0, from: 0 }];
+  for (let end = 1; end <= run.length; end++) {
+    best[end] = { cost: Infinity, from: end - 1 };
+    for (let from = end - 1; from >= 0 && end - from <= maxWords; from--) {
+      const g = run.slice(from, end), chars = size(g);
+      if (chars > maxChars && g.length > 1) break;
+      const cost = best[from].cost + ((chars - ideal) / ideal) ** 2 + (end < run.length && weak(run[end - 1]) ? 0.9 : 0) + (g.length === 1 && run.length > 1 ? (chars < 9 ? 1 : 0.3) : 0) - (end < run.length && /[,،;؛]$/.test(run[end - 1].text) ? 0.5 : 0) + 0.12;
+      if (cost < best[end].cost) best[end] = { cost, from };
+    }
+  }
+  const out = [];
+  for (let end = run.length; end > 0; end = best[end].from) out.unshift(run.slice(best[end].from, end));
+  return out;
+}
+
+const COUNT = /^(\d+|one|two|three|four|five|first|second|third|un|deux|trois|quatre|cinq|premièrement|أولا|أولاً|ثانيا|ثانياً|ثالثا|ثالثاً|واحد|اثنين|تنين|ثلاثة|تلاتة)[.,،:)]?$/i;
+
+/** Caption groups, one per breath. */
+export function groupCaptions(words, { maxWords = 4, maxChars = 24, pause = 0.25 } = {}) {
   const runs = [];
   words.forEach((w, i) => {
     const p = words[i - 1];
-    if (!p || /[.!?؟…:]["»”]?$/.test(p.text) || w.start - p.end > pause || cuts.some((c) => p.start < c && c <= w.start)) runs.push([]);
+    if (!p || /[.!?؟…:]["»”]?$/.test(p.text) || w.start - p.end > pause) runs.push([]);
     runs.at(-1).push(w);
   });
-  const groups = runs.flatMap((run) => {
-    const chars = run.map((w) => w.text).join(' ').length;
-    const n = Math.max(Math.ceil(run.length / maxWords), Math.ceil(chars / maxChars));
-    const size = Math.ceil(run.length / n);
-    const out = [];
-    let cur = [];
-    for (const w of run) {
-      if (cur.length && (cur.length >= size || [...cur, w].map((x) => x.text).join(' ').length > maxChars)) { out.push(cur); cur = []; }
-      cur.push(w);
-    }
-    out.push(cur);
-    return out;
-  });
+  // "One." before a step stays with the step.
+  for (let i = 0; i < runs.length - 1; i++) if (runs[i].length === 1 && COUNT.test(runs[i][0].text) && runs[i + 1][0].start - runs[i][0].end < 0.6) { runs[i + 1].unshift(runs[i][0]); runs.splice(i--, 1); }
+  const groups = runs.flatMap((run) => splitWords(run, maxWords, maxChars));
   return groups.map((g, i) => {
     const next = groups[i + 1]?.[0].start ?? Infinity;
     return { id: 'c' + i, start: g[0].start, end: round(Math.min(next, g.at(-1).end + 0.25)), words: g };
   });
+}
+
+/** Two caption lines of about the same length, never leaving a little word alone at the end of the first. */
+export function halves(words) {
+  if (words.length < 2) return [words];
+  let at = 0, least = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    if (words.length === 2 && weak(words[0])) return [words];
+    const cost = Math.abs(size(words.slice(0, i)) - size(words.slice(i))) + (weak(words[i - 1]) ? 5 : 0);
+    if (cost < least) { least = cost; at = i; }
+  }
+  return [words.slice(0, at), words.slice(at)];
 }

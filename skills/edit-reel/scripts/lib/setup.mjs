@@ -1,11 +1,12 @@
 // The parts that touch the person's computer: the file window and the one-time setup.
 import { createHash } from 'node:crypto';
-import { createReadStream, createWriteStream, existsSync, mkdirSync, renameSync, rmSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { copyFileSync, createReadStream, createWriteStream, existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
+import { BIN, HOME, MODULES } from './modules.mjs';
 
 const KINDS = {
   video: { ask: 'Choose the video to edit', mac: 'public.movie', win: 'Videos|*.mp4;*.mov;*.m4v;*.webm;*.mkv' },
@@ -29,52 +30,34 @@ export function pick(kind) {
 
 const MODEL = { url: 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin', bytes: 487601967 };
 
-/** What has to be installed on this system, in order, and what the person has to install by hand. */
-export function plan(missing, platform, kit) {
-  const mac = platform === 'darwin', win = platform === 'win32', jobs = [], byHand = [];
-  const brew = (name, id) => jobs.push({ name, cmd: 'brew', args: ['install', id] });
-  if (missing.ffmpeg) {
-    if (mac) brew('FFmpeg', 'ffmpeg');
-    else if (win) jobs.push({ name: 'FFmpeg', cmd: 'winget', args: ['install', '--id', 'Gyan.FFmpeg', '-e'] });
-    else byHand.push('FFmpeg, with the package manager of this Linux (sudo apt install ffmpeg)');
-  }
-  if (missing.whisper) {
-    if (mac) brew('whisper.cpp', 'whisper-cpp');
-    else byHand.push('whisper.cpp, from https://github.com/ggml-org/whisper.cpp/releases');
-  }
-  // npm is a script on Windows, which only the shell can start.
-  if (missing.renderer) jobs.push({ name: 'Renderer and free fonts', cmd: 'npm', args: ['ci', '--omit=dev', '--no-audit', '--no-fund'], cwd: kit, shell: win });
-  if (missing.browser) jobs.push({ name: 'Browser for drawing the video', cmd: process.execPath, args: [join(kit, 'node_modules/hyperframes/bin/hyperframes.mjs'), 'browser', 'ensure'] });
-  if (missing.model) jobs.push({ name: 'Speech model, 488 MB' });
-  return { jobs, byHand };
-}
-
-/** Home connections drop. Try a download again before giving up; what already arrived is kept by npm. */
-export async function tries(job, n = 4, wait = 5000) {
-  for (let i = 1; ; i++) {
-    try { return await job(); } catch (e) {
-      if (i >= n || e.final) throw e;
-      console.log(`${e.message} Trying again (${i + 1} of ${n}).`);
-      await new Promise((r) => setTimeout(r, wait));
-    }
-  }
-}
+// The official Windows build. The SHA-256 was read from the file itself when this version was chosen.
+const WHISPER = { url: 'https://github.com/ggml-org/whisper.cpp/releases/download/v1.8.2/whisper-bin-x64.zip', sha: 'b1514ebc099765e39fa37eb780b92a140a94c86bb0b3b3d98226b38825979732' };
 
 /** Installs what is missing. Prints the plan only, unless go is true. */
 export async function setup(missing, go, kit) {
-  const { jobs, byHand } = plan(missing, process.platform, kit);
-  for (const b of byHand) console.log(`By hand: ${b}`);
-  if (!jobs.length) return console.log(byHand.length ? 'Nothing else to install.' : 'Everything is installed.');
-  for (const { name, cmd, args, ...opts } of jobs) {
-    console.log(`${go ? 'Installing' : 'Will install'} ${name}${cmd ? '' : ` from ${MODEL.url}`}`);
+  const mac = process.platform === 'darwin', win = process.platform === 'win32', jobs = [];
+  if (missing.ffmpeg && !mac && !win) console.log('By hand: FFmpeg, with the package manager of this Linux (sudo apt install ffmpeg)');
+  if (missing.ffmpeg && (mac || win)) jobs.push(mac ? ['FFmpeg', 'brew', ['install', 'ffmpeg']] : ['FFmpeg', 'winget', ['install', '--id', 'Gyan.FFmpeg', '-e']]);
+  if (missing.whisper && mac) jobs.push(['whisper.cpp', 'brew', ['install', 'whisper-cpp']]);
+  if (missing.whisper && win) jobs.push(['whisper.cpp, 4 MB', null, WHISPER.url, whisperForWindows]);
+  if (missing.whisper && !mac && !win) console.log('By hand: whisper.cpp, from https://github.com/ggml-org/whisper.cpp/releases');
+  if (missing.renderer) jobs.push(['the renderer and the free fonts, about 150 MB', win ? 'npm.cmd' : 'npm', ['ci', '--no-audit', '--no-fund', '--prefix', HOME]]);
+  if (missing.browser || missing.renderer) jobs.push(['the browser that draws the video, if there is none yet', process.execPath, [null, 'browser', 'ensure']]);
+  if (missing.model) jobs.push(['Speech model, 488 MB', null, MODEL.url, model]);
+  // The renderer fetches the model itself the first time it is used, so one small picture is enough.
+  if (missing.cutout) jobs.push(['the part that cuts the person out of the picture, about 200 MB', process.execPath, [null, 'remove-background', join(kit, 'things', 'heart.png'), '-o', join(tmpdir(), `reel-cutout-${process.pid}.png`)]]);
+  if (!jobs.length) return console.log('Everything is installed.');
+  for (const [name, cmd, args, own] of jobs) {
+    // Known only once the renderer is there.
+    if (cmd && args[0] === null) args[0] = join(existsSync(join(MODULES, 'hyperframes')) ? MODULES : join(HOME, 'node_modules'), 'hyperframes/bin/hyperframes.mjs');
+    console.log(`${go ? 'Installing' : 'Will install'} ${name}${own ? ` from ${args}` : cmd === process.execPath ? '' : `: ${cmd} ${args.join(' ')}`}`);
     if (!go) continue;
-    await tries(async () => {
-      if (!cmd) return model();
-      const r = spawnSync(cmd, args, { stdio: 'inherit', env: { ...process.env, HYPERFRAMES_NO_TELEMETRY: '1', DO_NOT_TRACK: '1' }, ...opts });
-      const missing = cmd === 'brew' ? 'Homebrew is needed first: https://brew.sh' : cmd === 'winget' ? 'winget is needed first. It comes with "App Installer" in the Microsoft Store.' : `${cmd} was not found.`;
-      if (r.error?.code === 'ENOENT') throw Object.assign(new Error(missing), { final: true });
+    if (cmd) {
+      if (/^npm/.test(cmd)) { mkdirSync(HOME, { recursive: true }); for (const f of ['package.json', 'package-lock.json']) copyFileSync(join(kit, f), join(HOME, f)); }
+      const r = spawnSync(cmd, cmd === 'npm.cmd' ? args.map((a) => (/\s/.test(a) ? `"${a}"` : a)) : args, { stdio: 'inherit', shell: cmd === 'npm.cmd', env: { ...process.env, HYPERFRAMES_NO_TELEMETRY: '1', DO_NOT_TRACK: '1' } });
+      if (r.error?.code === 'ENOENT') throw new Error(cmd === 'brew' ? 'Homebrew is needed first. Download the .pkg installer from https://github.com/Homebrew/brew/releases/latest and open it.' : 'winget is needed first. It comes with "App Installer" in the Microsoft Store.');
       if (r.status !== 0) throw new Error(`${name} did not install.`);
-    });
+    } else await own();
   }
   if (!go) console.log('\nNothing was installed. Run: reel setup --yes');
 }
@@ -94,4 +77,19 @@ async function model() {
     if (want && hash.digest('hex') !== want) throw new Error('The speech model arrived damaged. Run setup again.');
     renameSync(part, file);
   } finally { rmSync(part, { force: true }); }
+}
+
+async function whisperForWindows() {
+  mkdirSync(BIN, { recursive: true });
+  const zip = join(BIN, 'whisper.zip');
+  try {
+    const res = await fetch(WHISPER.url);
+    if (!res.ok) throw new Error(`whisper.cpp did not download (${res.status}).`);
+    const data = Buffer.from(await res.arrayBuffer());
+    if (createHash('sha256').update(data).digest('hex') !== WHISPER.sha) throw new Error('whisper.cpp arrived damaged. Run setup again.');
+    writeFileSync(zip, data);
+    // tar comes with Windows 10 and newer, and opens zip files too.
+    const r = spawnSync('tar', ['-xf', zip, '-C', BIN, '--strip-components', '1'], { stdio: 'inherit' });
+    if (r.status !== 0) throw new Error('whisper.cpp could not be unpacked.');
+  } finally { rmSync(zip, { force: true }); }
 }
