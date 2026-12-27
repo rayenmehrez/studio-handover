@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -155,6 +155,12 @@ function person(edit, line, timing, style, assets, grade) {
     if (!seen) return none;
     who ??= seen;
     cutFiles.push({ file, from, to });
+  }
+  // Nothing needs cutting out, but frames and captions still have to know where the head is.
+  if (!ranges.length) {
+    const peek = join(assets, 'peek.webm'), at = Math.min(1, line.duration / 3);
+    who = cutOut(join(assets, 'cut.mp4'), at, Math.min(line.duration, at + 1), peek, { hyperframes });
+    rmSync(peek, { force: true });
   }
   const found = { key, who, cutFiles };
   save(note, found);

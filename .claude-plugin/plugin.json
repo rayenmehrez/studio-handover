@@ -1,6 +1,6 @@
 {
   "name": "studio-handover",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Second Brain Video studio: turns one talking video into a finished vertical Reel in a chosen style, in English, French or Arabic.",
   "author": { "name": "Rayen Mehrez" }
 }
